@@ -55,27 +55,33 @@ name <- "sw-coast"
 Understanding of Pressures
 ```{r}
 #| out-width: "100%"
-#| fig-cap: "Seasonal sea level anomaly, seasonal sea surface temperature and Degree Heating Weeks at the scale of the SWCMP (Western arm). Solid lines represent mean values for sea level anomaly (SLA), sea surface temperature (SST) and Degree Heating Weeks (DHW). Confidence bounds represent standard errors. Red dashed vertical lines represent maximum DHW values that are plotted spatially in Figure B.4."
+#| fig-cap: "Seasonal sea level anomaly, seasonal sea surface temperature and Degree Heating Weeks at the scale of the South-West network. Solid lines represent mean values for sea level anomaly (SLA), sea surface temperature (SST) and Degree Heating Weeks (DHW). Confidence bounds represent standard errors. Red dashed vertical lines represent maximum DHW values that are plotted spatially in Figure B.4."
 include_graphics(here("plots/sw-coast/pressures/sw-coast_oceanography_time-series.png"))
 ```
 ```{r}
 #| out-width: "90%"
-#| fig-cap: "Sea level anomaly, as an index of upwelling, at the scale of the SWCMP (Western arm). Heatmap values represent high (yellow) and low (blue) bimonthy sea level anomaly (SLA). Grey polygons represent State spatial management and Australian Marine Park boundaries."
+#| fig-cap: "Sea level anomaly, as an index of upwelling, at the scale of the South-West network. Heatmap values represent high (yellow) and low (blue) bimonthy sea level anomaly (SLA). Grey polygons represent State spatial management and Australian Marine Park boundaries."
 include_graphics(here("plots/sw-coast/pressures/sw-coast_SLA.png"))
 ```
 ```{r}
 #| out-width: "90%"
-#| fig-cap: "Sea surface temperature at the scale of the SWCMP (Western arm). Heatmap values represent high (yellow) and low (blue) bimonthy sea surface temperature (SST). Grey polygons represent State spatial management and Australian Marine Park boundaries."
+#| fig-cap: "Sea surface temperature at the scale of the South-West network. Heatmap values represent high (yellow) and low (blue) bimonthy sea surface temperature (SST). Grey polygons represent State spatial management and Australian Marine Park boundaries."
 include_graphics(here("plots/sw-coast/pressures/sw-coast_SST.png"))
 ```
 ```{r}
 #| out-width: "90%"
-#| fig-cap: "Maximum Degree Heating Weeks at the scale of the SWCMP (Western arm). Heatmap values representing high (yellow) and low (blue) monthly Degree Heating Weeks (DHW) for the two most recent marine heatwave periods on record. Grey polygons represent State spatial management and Australian Marine Park boundaries."
+#| fig-cap: "Maximum Degree Heating Weeks at the scale of the South-West network. Heatmap values representing high (yellow) and low (blue) monthly Degree Heating Weeks (DHW) for the two most recent marine heatwave periods on record. Grey polygons represent State spatial management and Australian Marine Park boundaries."
 include_graphics(here("plots/sw-coast/pressures/sw-coast_DHW.png"))
 
 ```
 ```{r}
 #| out-width: "90%"
-#| fig-cap: "Late winter (June-September) sea surface temperature anomaly at the scale of the SW coast from 1850 to 2026, relative to the 1961-1990 average. Red bars represent years warmer than average and blue bars years cooler than average. Data from NOAA ERSST v6, a 2° monthly reconstruction from ship, buoy and Argo float observations; values before 1940 are less certain due to sparse observations."
+#| fig-cap: "Late winter (June-September) sea surface temperature anomaly at the scale of the South-West network from 1850 to 2026, relative to the 1961-1990 average. Red bars represent years warmer than average and blue bars years cooler than average. Data from NOAA ERSST v6, a 2° monthly reconstruction from ship, buoy and Argo float observations; values before 1940 are less certain due to sparse observations."
 include_graphics(here("plots/sw-coast/pressures/sw-coast_SST_anomaly.png"))
+```
+
+```{r}
+#| out-width: "90%"
+#| fig-cap: "Mean April-July rainfall anomaly for South-western Australia from 1900 to 2026, relative to the 1961-1990 average. Blue bars represent years wetter than average and red bars years drier than average. Data from the Bureau of Meteorology."
+include_graphics(here("plots/sw-coast/pressures/sw-coast_rainfall_anomaly.png"))
 ```

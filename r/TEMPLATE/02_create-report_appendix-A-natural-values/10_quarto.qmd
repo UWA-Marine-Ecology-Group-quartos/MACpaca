@@ -498,9 +498,13 @@ grid::grid.raster(img)
 \stepcounter{metric}
 ```
 
+```{=latex}
+\renewcommand{\arraystretch}{1.4}
+```
+
 ```{r}
 #| label: tbl-threatened-species
-#| tbl-cap: "Threatened species recorded in stereo-BRUV imagery across all survey years, showing IUCN Red List category, the number of deployments each species was recorded in, and the total abundance (MaxN) summed across those samples. *This species is also listed as ‘Conservation dependent’ on the EPBC Act List of Threatened Fauna. ^This species is also listed as ‘Vulnerable’ on the EPBC Act List of Threatened Fauna."
+#| tbl-cap: "Threatened species recorded in stereo-BRUV imagery across all survey years, showing IUCN Red List category, the number of deployments each species was recorded in, the total abundance (MaxN) summed across those deployments, and the years it was recorded. *This species is also listed as ‘Conservation dependent’ on the EPBC Act List of Threatened Fauna. ^This species is also listed as ‘Vulnerable’ on the EPBC Act List of Threatened Fauna."
 
 threatened_species <- readRDS(here("data", park, "tidy",
                                    paste0(name, "_threatened-species.RDS")))
@@ -528,16 +532,21 @@ threatened_species %>%
              columns = c(listing, n_samples, total_maxn, years_seen)) %>%
   tab_style(style = cell_text(style = "italic"),
             locations = cells_body(columns = species_label)) %>%
-  opt_row_striping() %>%
+  tab_style(style = cell_fill(color = "grey90"), # Grey every second row
+            locations = cells_body(rows = which(seq_len(nrow(threatened_species)) %% 2 == 0))) %>%
   tab_style(style = cell_text(weight = "bold"),
             locations = cells_column_labels()) %>%
   tab_options(table.width               = pct(100),
               table.font.size           = px(11),
-              data_row.padding          = px(4),
+              data_row.padding          = px(6),
               latex.use_longtable       = TRUE,
               column_labels.border.top.style = "none",
               table.border.top.style    = "none",
               table_body.hlines.style   = "none")
+```
+
+```{=latex}
+\renewcommand{\arraystretch}{1}
 ```
 
 {{< pagebreak >}}

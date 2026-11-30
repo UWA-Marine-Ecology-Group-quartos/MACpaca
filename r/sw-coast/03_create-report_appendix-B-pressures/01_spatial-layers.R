@@ -136,6 +136,16 @@ sst_anom <- data.frame(date = as.Date(time(sst_hist)),
 
 saveRDS(sst_anom, paste0("data/", park, "/spatial/oceanography/", name, "_SST_anomaly.rds"))
 
+# ── Rainfall anomaly (April-July) ─────────────────────────────────────────────
+# BoM monthly rainfall anomaly (mm) for South-western Australia, pasted from the BoM time series
+rain_anom <- read_csv(paste0("data/", park, "/raw/BoM_rainfall-anomaly_south-west_apr-jul.csv")) %>%
+  dplyr::group_by(year) %>%
+  dplyr::summarise(anomaly = mean(rainfall_anomaly_mm), n_months = n(), .groups = "drop") %>%
+  dplyr::filter(n_months == 4) %>% # April-July complete
+  glimpse()
+
+saveRDS(rain_anom, paste0("data/", park, "/spatial/oceanography/", name, "_rainfall_anomaly.rds"))
+
 # ── Sea Level anomaly ─────────────────────────────────────────────────────────────────────────────
 # Load data
 nc_sla <- open.nc(paste0("data/", park, "/spatial/oceanography/SLA.nc"),

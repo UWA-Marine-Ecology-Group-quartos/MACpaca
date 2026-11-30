@@ -181,7 +181,8 @@ build_report_gt <- function(df, show_aicc = FALSE) {
 build_report_kable <- function(df, show_aicc = FALSE, centre_response = FALSE) {
 
   idx  <- report_row_index(df)
-  body <- df %>% select(-selected) %>% format_numeric_cols()
+  body <- df %>% select(-selected) %>% format_numeric_cols() %>%
+    mutate(across(where(is.character), ~ gsub("_", "\\_", .x, fixed = TRUE))) # Escape underscores for LaTeX
 
   if (show_aicc) body <- body %>% relocate(aicc, .after = omega_aicc)
 

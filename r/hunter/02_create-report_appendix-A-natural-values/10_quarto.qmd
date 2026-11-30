@@ -491,48 +491,55 @@ grid::grid.raster(img)
 \stepcounter{metric}
 ```
 
+```{=latex}
+\renewcommand{\arraystretch}{1.4}
+```
+
 ```{r}
 #| label: tbl-threatened-species
-#| tbl-cap: "Threatened species recorded in stereo-BRUV imagery across survey, showing IUCN Red List category, the number of samples each species was recorded in, and the total abundance (MaxN) summed across those samples. ^This species is also listed as ‘Vulnerable’ on the EPBC Act List of Threatened Fauna (NOTE: only east coast population of Greynurse Shark is listed as Vulnerable)."
+#| tbl-cap: "Threatened species recorded in stereo-BRUV imagery across survey, showing IUCN Red List category, the number of deployments each species was recorded in, the total abundance (MaxN) summed across those deployments, and the years it was recorded. ^This species is also listed as ‘Vulnerable’ on the EPBC Act List of Threatened Fauna (NOTE: only east coast population of Greynurse Shark is listed as Vulnerable)."
 
 threatened_species <- readRDS(here("data", park, "tidy",
                                    paste0(name, "_threatened-species.RDS")))
 
 threatened_species %>%
-  dplyr::select(species_label, australian_common_name, family, listing,
+  dplyr::select(species_label, australian_common_name, listing,
                 n_samples, total_maxn, years_seen) %>%
   gt() %>%
   cols_label(species_label           = "Species",
              australian_common_name = "Common name",
-             family                 = "Family",
              listing                = "IUCN category",
-             n_samples              = "Samples",
+             n_samples              = "Deployments",
              total_maxn             = "Total MaxN",
              years_seen             = "Years recorded") %>%
   sub_missing(missing_text = "-") %>%
-  cols_width(species_label           ~ pct(21),
-             australian_common_name ~ pct(19),
-             family                 ~ pct(16),
-             listing                ~ pct(14),
-             n_samples              ~ pct(9),
-             total_maxn             ~ pct(10),
-             years_seen             ~ pct(11)) %>%
+  cols_width(species_label           ~ pct(24),
+             australian_common_name ~ pct(22),
+             listing                ~ pct(16),
+             n_samples              ~ pct(12),
+             total_maxn             ~ pct(11),
+             years_seen             ~ pct(15)) %>%
   cols_align(align = "left",
-             columns = c(species_label, australian_common_name, family)) %>%
+             columns = c(species_label, australian_common_name)) %>%
   cols_align(align = "center",
              columns = c(listing, n_samples, total_maxn, years_seen)) %>%
   tab_style(style = cell_text(style = "italic"),
             locations = cells_body(columns = species_label)) %>%
-  opt_row_striping() %>%
+  tab_style(style = cell_fill(color = "grey90"), # Grey every second row
+            locations = cells_body(rows = which(seq_len(nrow(threatened_species)) %% 2 == 0))) %>%
   tab_style(style = cell_text(weight = "bold"),
             locations = cells_column_labels()) %>%
   tab_options(table.width               = pct(100),
               table.font.size           = px(11),
-              data_row.padding          = px(4),
+              data_row.padding          = px(6),
               latex.use_longtable       = TRUE,
               column_labels.border.top.style = "none",
               table.border.top.style    = "none",
               table_body.hlines.style   = "none")
+```
+
+```{=latex}
+\renewcommand{\arraystretch}{1}
 ```
 
 {{< pagebreak >}}
