@@ -1,29 +1,10 @@
 ###
 # Project: NESP 4.21 - Australian Marine Parks Natural Values Reporting
 # Data:    FSS candidate CSVs (05/06) + final models (01_fit-final-models.R)
-# Task:    Build the Table C 1.1 / C 2.1 data, and shared helper functions
+# Task:    Build the Table C1.1 / C1.2 data, and shared helper functions
 # Author:  Annika Leunig
 # Date:    August 2026
 ###
-
-# This script only DEFINES things - sourcing it is safe and side-effect free
-# apart from reading the config. It is sourced by 03_create-figures.R and by
-# 04_quarto.qmd.
-#
-# TWO SOURCES, both read-only:
-#   1. FSS candidate tables written by 05/06 into
-#        output/model-output/<park>/habitat/<name>_abiotic_all.mod.fits.csv
-#        output/model-output/<park>/fish/maxn/<name>_all.mod.fits.csv
-#        output/model-output/<park>/fish/length/<name>_b20_all.mod.fits.csv
-#   2. The re-fitted final models saved by 01_ into
-#        output/model-output/<park>/appendix-C/
-#
-# CSV LAYOUT DIFFERENCE:
-#   - Habitat uses list_rbind(out.all, names_to = "response") -> `response` is
-#     an explicit column.
-#   - Fish uses do.call("rbind", out.all) on a named list -> the response is
-#     embedded in the row names as "<response>.<n>", which write.csv dumps into
-#     the first (unnamed) column.
 # =============================================================================
 
 library(here)
@@ -64,30 +45,41 @@ appc_out <- here("output", "model-output", park, "appendix-C")
 
 # Predictor name in the data/FSS output -> short label used in the Model column
 # and on the figure axes. `Z` follows the reporting convention for depth.
+# The order of this vector also sets the order terms appear in the Model string.
 term_labels <- c(
   geoscience_detrended = "detrended",
   geoscience_roughness = "roughness",
+  geoscience_aspect    = "aspect",
   geoscience_depth     = "Z",
   reef                 = "reef",
   year                 = "year",
   status               = "status"
 )
 
-# Axis labels on the figures (sentence case rather than the table shorthand)
+# Axis labels on the figures (sentence case rather than the table shorthand).
+# Continuous terms only - factors never become a response-curve x axis.
 term_axis_labels <- c(
   geoscience_detrended = "Detrended",
   geoscience_roughness = "Roughness",
+  geoscience_aspect    = "Aspect",
   geoscience_depth     = "Depth",
   reef                 = "Reef"
 )
 
-# Column order on the importance heatmaps, and panel order on the curve plots
-habitat_term_order <- c("geoscience_detrended", "geoscience_roughness", "geoscience_depth")
-fish_term_order    <- c("geoscience_detrended", "geoscience_roughness", "geoscience_depth", "reef")
+# Column order on the importance heatmaps, and panel order on the curve plots.
+# `year` and `status` are omitted on purpose: the heatmap colours a term by the
+# SIGN of its Spearman correlation with the response, which is undefined for an
+# unordered factor. Their importance weights are still in the FSS CSVs if you
+# want them reported some other way. (Benthos is pooled for this park, so
+# `year` is not in the habitat FSS output at all.)
+habitat_term_order <- c("geoscience_detrended", "geoscience_roughness",
+                        "geoscience_depth")
+fish_term_order    <- c("geoscience_detrended", "geoscience_roughness",
+                        "geoscience_depth", "reef")
 
-# Row order in Table C 1.1 / C 2.1 and on the heatmaps. Drop "reef" from the
-# habitat vector if you would rather Table C 1.1 only reported the three
-# observed habitat classes.
+# Row order in Table C1.1 / C1.2 and on the heatmaps. Rock and seagrass are
+# not modelled (over 80% zeros). Note `seagrasses` is plural - it must match the response
+# string used by 03_create-metrics_benthos.R and the FSS loop in 05.
 habitat_response_order <- c("macroalgae", "sand", "sessile_invertebrates", "reef")
 fish_response_order    <- c("species_richness", "total_abundance", "b20", "cti")
 
@@ -108,7 +100,11 @@ response_labels <- c(
 # HELPERS
 # =============================================================================
 
-# Predictor set of a fitted gam, used to match it back to its FSS candidate row
+# Predictor set of a fitted gam, used to match it back to its FSS candidate row.
+# s(x, by = f) reports `x` as term[1] and `f` as the by variable; the by
+# variable is picked up separately from the parametric terms. No habitat model
+# uses `by =` here (benthos is pooled), but the fish models carry `year` and
+# `status` as parametric terms and those must survive into the set.
 gam_predictor_set <- function(model) {
   smooth_terms <- if (length(model$smooth) > 0) {
     vapply(model$smooth, function(s) s$term[1], character(1))
@@ -131,7 +127,7 @@ predictor_set_from_modname <- function(modname) {
   sort(unique(tms))
 }
 
-# Pretty "detrended+roughness+Z" string for the Model column
+# Pretty "detrended+aspect+Z+year" string for the Model column
 label_model <- function(modname) {
   tms <- predictor_set_from_modname(modname)
   if (!length(tms)) return("null")
@@ -167,10 +163,14 @@ tidy_fss_csv <- function(path, response_in_column, expected = NULL) {
   # write.csv dumps row names into an unnamed first column
   if (names(raw)[1] %in% c("", "X")) names(raw)[1] <- ".rowname"
 
-  # 05_model-data_benthos.R writes all.mod.fits[ , -2]. That boilerplate assumes
-  # column 1 is `modname` and column 2 the long formula string - but
-  # list_rbind(names_to = "response") puts `response` first, so it drops
-  # `modname` instead. The formula survives, so rebuild the model names from it.
+  # The two scripts drop a different column on the way out:
+  #   05 writes select(all.mod.fits, -any_of(c("formula", "form"))), so
+  #      `modname` survives and the formula is gone;
+  #   06 writes all.mod.fits[ , -2], which assumes column 1 is `modname` and
+  #      column 2 the long formula string - true there, because it uses
+  #      do.call("rbind", ...) rather than list_rbind(names_to = "response").
+  # Either way one of the two is present, so take modname when it is there and
+  # rebuild it from the formula when it is not.
   mod_col <- pick_col(raw, c("modname", "model", "mod.name"), required = FALSE)
 
   if (!is.null(mod_col)) {
@@ -264,7 +264,8 @@ mark_selected <- function(candidates, final_models) {
     if (!any(rows$selected)) {
       warning("The final model for '", resp, "' (", paste(final_set, collapse = "+"),
               ") does not match any FSS candidate row within delta AICc <= 2. ",
-              "Check that 01_fit-final-models.R still matches 05/06.")
+              "Check that 01_fit-final-models.R still matches 05/06, and that ",
+              "the factor terms (year/status) appear in the FSS modnames.")
     }
 
     rows %>%
@@ -339,6 +340,9 @@ get_fish_report_table <- function(models = NULL) {
     expected = names(models)
   )
 
-  mark_selected(dplyr::bind_rows(maxn, b20), models) %>%
+  # year and status were not forced in 06 - they are already in the modnames
+  candidates <- dplyr::bind_rows(maxn, b20)
+
+  mark_selected(candidates, models) %>%
     format_report_table(fish_response_order)
 }

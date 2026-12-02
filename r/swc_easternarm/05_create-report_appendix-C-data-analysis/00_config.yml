@@ -1,0 +1,5 @@
+name:            "swc_easternarm"
+park:            "Swc_easternarm"
+years:           [2022, 2024]
+combine_benthos: TRUE
+report_name:     "Project 4.21-swc_easternarm-3-Appendix C-q-Data analysis"  # TODO

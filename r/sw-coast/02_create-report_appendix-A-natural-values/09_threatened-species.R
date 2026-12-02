@@ -284,8 +284,8 @@ save_paginated_overview <- function(occ_points, file_stem) {
                aes(x = longitude_dd, y = latitude_dd, size = count,
                    colour = count),
                alpha = 0.6) +
-    scale_size_continuous(name = "MaxN", range = c(4, 12)) +
-    scale_colour_viridis_c(name = "MaxN", option = "viridis", begin = 0.25) + # Darkest purple dropped
+    scale_size_continuous(breaks = function(x) unique(round(pretty(x))), name = "MaxN", range = c(4, 12)) +
+    scale_colour_viridis_c(breaks = function(x) unique(round(pretty(x))), name = "MaxN", option = "viridis", begin = 0.25) + # Darkest purple dropped
     guides(colour = guide_legend(order = 1),
            size = guide_legend(order = 1)) +
     theme(strip.text = element_text(face = "italic", size = 16),

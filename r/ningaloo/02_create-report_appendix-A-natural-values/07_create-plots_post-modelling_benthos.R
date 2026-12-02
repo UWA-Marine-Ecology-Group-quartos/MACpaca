@@ -353,18 +353,15 @@ for (habitat_name in names(habitat_lookup)) {
 # -------------------------------------------------------------------
 # PART 4: Control plots by taxa, facetted by depth class
 # -------------------------------------------------------------------
-if (!combine_benthos) {
+# Years are pooled, so the average of all survey years is plotted at 2024
+control_year <- 2024
+
+{
 
 # Create the data (makes a dataframe for each ecosystem depth contour)
-control_all <- purrr::map(years, \(yy) {
-  dat_yy <- readRDS(
-    paste0(
-      "output/model-output/", park, "/habitat/",
-      name, "_predicted-habitat_", yy, ".rds"
-    )
-  )
-  controldata_benthos(dat = dat_yy, year = yy, amp_abbrv = "GMP", state_abbrv = "NCMP") # TODO set park abbreviations
-})
+control_all <- list(
+  controldata_benthos(dat = dat_list[[1]], year = control_year, amp_abbrv = "NMP", state_abbrv = "State MP")
+)
 
 park_dat.shallow <- purrr::map_dfr(control_all, "shallow") %>%
   dplyr::mutate(depth_class = "Shallow (0 - 30 m)")
@@ -391,11 +388,8 @@ park_dat.control <- dplyr::bind_rows(
     )
   )
 
-# Taxa to plot
+# Taxa to plot - only sand and sessile invertebrates are modelled
 taxa_lookup <- c(
-  "seagrass"   = "Seagrass",
-  "macroalgae" = "Macroalgae",
-  "rock"       = "Rock",
   "sand"       = "Sand",
   "inverts"    = "Sessile invertebrates"
 )
@@ -407,8 +401,8 @@ for (taxa_code in names(taxa_lookup)) {
   p_taxa <- controlplot_benthos(
     data = park_dat.control,
     taxa = taxa_code,
-    amp_abbrv = "GMP", # TODO set park abbreviations
-    state_abbrv = "NCMP",
+    amp_abbrv = "NMP", # TODO set park abbreviations
+    state_abbrv = "State MP",
     taxa_label = taxa_lookup[[taxa_code]]
   )
 

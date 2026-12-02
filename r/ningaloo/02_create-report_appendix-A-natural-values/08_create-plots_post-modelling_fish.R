@@ -171,6 +171,98 @@ for (metric_name in names(fish_metric_lookup)) {
 }
 
 # -------------------------------------------------------------------
+# Control plots by metric, facetted by depth class
+# -------------------------------------------------------------------
+# Years are pooled in the models, so the average of all survey years is
+# plotted at 2024
+control_year <- "2024"
+
+control_all <- list(
+  controldata_fish(dat = dat_list[[1]], year = control_year, amp_abbrv = "NMP", state_abbrv = "State MP")
+)
+
+park_dat.shallow <- purrr::map_dfr(control_all, "shallow") %>%
+  dplyr::mutate(depth_class = "Shallow (0 - 30 m)")
+
+park_dat.meso <- purrr::map_dfr(control_all, "meso") %>%
+  dplyr::mutate(depth_class = "Mesophotic (30 - 70 m)")
+
+park_dat.rari <- purrr::map_dfr(control_all, "rari") %>%
+  dplyr::mutate(depth_class = "Rariphotic (70 - 200 m)")
+
+park_dat.control <- dplyr::bind_rows(
+  park_dat.shallow,
+  park_dat.meso,
+  park_dat.rari
+) %>%
+  dplyr::mutate(
+    depth_class = factor(
+      depth_class,
+      levels = c(
+        "Shallow (0 - 30 m)",
+        "Mesophotic (30 - 70 m)",
+        "Rariphotic (70 - 200 m)"
+      )
+    )
+  )
+
+metric_lookup <- c(
+  "richness"  = "Species richness (per BRUV)",
+  "cti"       = "Community Thermal Index (\u00B0C)",
+  "b20"       = "Large reef fish index* (biomass g per BRUV)",
+  "abundance" = "Total abundance (per BRUV)"
+)
+
+# Y axis labels - show these are model predictions
+y_lookup <- c(
+  "richness"  = "Predicted species richness (per BRUV)",
+  "cti"       = "Predicted Community Thermal Index (\u00B0C)",
+  "b20"       = "Predicted large reef fish index* (biomass g per BRUV)",
+  "abundance" = "Predicted total abundance (per BRUV)"
+)
+
+for (metric_code in names(metric_lookup)) {
+
+  message("Building control plot for metric: ", metric_lookup[[metric_code]])
+
+  p_metric <- controlplot_fish(
+    data = park_dat.control,
+    metric = metric_code,
+    amp_abbrv = "NMP",
+    state_abbrv = "State MP",
+    metric_label = y_lookup[[metric_code]]
+  )
+
+  if (!is.null(p_metric)) {
+
+    print(p_metric)
+
+    out_name <- metric_lookup[[metric_code]] %>%
+      stringr::str_to_lower() %>%
+      stringr::str_replace_all("\u00b0", "") %>%
+      stringr::str_replace_all("\\*", "") %>%
+      stringr::str_replace_all("[()]", "") %>%
+      stringr::str_replace_all("[[:space:]]+", "-")
+
+    ggsave(
+      filename = paste0(
+        "plots/", park, "/fish/", name, "_control-plot_", out_name, ".png"
+      ),
+      plot = p_metric,
+      height = 4,
+      width = 6,
+      dpi = 300,
+      units = "in",
+      bg = "white"
+    )
+
+    saveRDS(p_metric,
+            paste0("plots/", park, "/fish/", name, "_control-plot_", out_name, ".rds")
+    )
+  }
+}
+
+# -------------------------------------------------------------------
 # Stacked plots (descriptive - built from raw per-sample survey data,
 # faceted by the real survey years)
 # -------------------------------------------------------------------

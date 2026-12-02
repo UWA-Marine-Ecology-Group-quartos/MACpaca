@@ -101,7 +101,7 @@ fishmetric_plot <- function(metric_name,
       state_layers,
       list(
         geom_sf(
-          data = marine_parks_amp,
+          data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
           aes(colour = zone),
           fill = NA,
           show.legend = FALSE,

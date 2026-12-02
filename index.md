@@ -17,8 +17,8 @@
 - Data syntheses - BRUV ([Abrolhos](https://dev.globalarchive.org/ui/main/syntheses/71), [Geographe](https://dev.globalarchive.org/ui/main/syntheses/72), [SWC western arm](https://dev.globalarchive.org/ui/main/syntheses/76), [SWC eastern arm](https://dev.globalarchive.org/ui/main/syntheses/69), [Eastern Recherche](https://dev.globalarchive.org/ui/main/syntheses/70)), BOSS ([Abrolhos](https://dev.globalarchive.org/ui/main/syntheses/84/), [Two Rocks](https://dev.globalarchive.org/ui/main/syntheses/86/), [Geographe](https://dev.globalarchive.org/ui/main/syntheses/85/), [SWC western arm](https://dev.globalarchive.org/ui/main/syntheses/87/), [SWC eastern arm](https://dev.globalarchive.org/ui/main/syntheses/78/), [Eastern Recherche](https://dev.globalarchive.org/ui/main/syntheses/77/))
 - Methods - [Data analysis](https://github.com/UWA-Marine-Ecology-Group-quartos/MACpaca/tree/main/r/sw-coast)
 - [Appendix A - Natural Values Report](quartos/sw-coast/Project%204.21-sw-coast-2-Appendix%20A-q-Natural%20values.html)
-- Appendix B - Pressures Report (to add)
-- Appendix C - Data Analysis Report (to add)
+- [Appendix B - Pressures Report](quartos/sw-coast/Project%204.21-sw-coast-2-Appendix%20B-q-Pressures.html)
+- [Appendix C - Data Analysis Report](quartos/sw-coast/Project%204.21-sw-coast-3-Appendix%20C-q-Data%20analysis.html)
 
 #### Geographe Marine Park 
 - Data syntheses - [BRUV](https://dev.globalarchive.org/ui/main/syntheses/72), [BOSS](https://dev.globalarchive.org/ui/main/syntheses/85/)
@@ -31,15 +31,15 @@
 - Data syntheses - [BRUV](https://dev.globalarchive.org/ui/main/syntheses/70), [BOSS](https://dev.globalarchive.org/ui/main/syntheses/77/)
 - Methods - [Data analysis](https://github.com/UWA-Marine-Ecology-Group-quartos/australian-marine-parks/tree/e6640eaf458e06f89f77bdbee34a0608b85418bb/r/eastern-recherche)
 - [Appendix A - Natural Values Report](quartos/eastern-recherche/Project%204.21-Eastern%20Recherche-2-Appendix%20A-q-Natural%20values.html)
-- [Appendix B - Pressures Report (to add)](quartos/geographe/Project%204.21-Geographe-2-Appendix%20A-q-Natural%20values.html)
-- [Appendix C - Data Analysis Report (to add)](quartos/geographe/Project%204.21-Geographe-2-Appendix%20A-q-Natural%20values.html)
+- [Appendix B - Pressures Report](quartos/eastern-recherche/Project%204.21-Eastern%20Recherche-2-Appendix%20B-q-Pressures.html)
+- [Appendix C - Data Analysis Report](quartos/eastern-recherche/Project%204.21-Eastern%20Recherche-3-Appendix%20C-q-Data%20analysis.html)
 
 #### South-west Corner Marine Park (Eastern Arm)
 - Data syntheses - [BRUV](https://dev.globalarchive.org/ui/main/syntheses/69), [BOSS](https://dev.globalarchive.org/ui/main/syntheses/78/)
 - Methods - [Data analysis](https://github.com/UWA-Marine-Ecology-Group-quartos/australian-marine-parks/tree/e6640eaf458e06f89f77bdbee34a0608b85418bb/r/swc_easternarm)
 - [Appendix A - Natural Values Report](quartos/swc_easternarm/Project%204.21-Swc_easternarm-2-Appendix%20A-q-Natural%20values.html)
-- [Appendix B - Pressures Report (to add)](quartos/geographe/Project%204.21-Geographe-2-Appendix%20A-q-Natural%20values.html)
-- [Appendix C - Data Analysis Report (to add)](quartos/geographe/Project%204.21-Geographe-2-Appendix%20A-q-Natural%20values.html)
+- [Appendix B - Pressures Report](quartos/swc_easternarm/Project%204.21-swc_easternarm-2-Appendix%20B-q-Pressures.html)
+- [Appendix C - Data Analysis Report](quartos/swc_easternarm/Project%204.21-swc_easternarm-3-Appendix%20C-q-Data%20analysis.html)
 
 #### South-west Corner Marine Park (Western Arm)
 - Data syntheses - [BRUV](https://dev.globalarchive.org/ui/main/syntheses/76), [BOSS](https://dev.globalarchive.org/ui/main/syntheses/87/)

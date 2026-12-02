@@ -157,7 +157,7 @@ network_map <- function(plot_limits, study_limits, annotation_labels) {
                             breaks = c(-30, -70, -200, - 700, -2000 , -4000, -6000), colour = "white",
                             alpha = 3/5, linewidth = 0.1, show.legend = F, maxcell= 5e6) +
     geom_sf(data = ausc, fill = "seashell2", colour = "grey80", linewidth = 0.1) +
-    geom_sf(data = marine_parks_amp, aes(fill = zone), colour = NA, alpha = 0.8) +
+    geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
     scale_fill_manual(name = "Australian Marine Parks",
                       guide = guide_legend(order = 1),
                       values = with(marine_parks_amp, setNames(colour, zone)),

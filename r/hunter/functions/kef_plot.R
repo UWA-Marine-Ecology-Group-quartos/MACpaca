@@ -17,7 +17,7 @@ kef_plot <- function(plot_limits, annotation_labels) {
     scale_fill_manual(name = "State Marine Parks", guide = "legend",
                       values = with(marine_parks_state, setNames(colour, zone))) +
     new_scale_colour() +
-    geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, linewidth = 0.4, alpha = 0.3) +
+    geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, linewidth = 0.4, alpha = 0.3) +
     scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
     new_scale_colour() +

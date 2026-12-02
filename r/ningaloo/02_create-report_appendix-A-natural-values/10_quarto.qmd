@@ -223,12 +223,6 @@ grid::grid.raster(img)
 \renewcommand{\thefigure}{A1.\arabic{metric}.\arabic{figure}}
 ```
 
-<!-- Only sand and sessile invertebrates were modelled in 05_model-data_benthos.R
-- macroalgae, rock and seagrasses never had enough non-zero samples (>80%
-zeros) to fit. There are no control-plot chunks in this section: they are only
-produced when combine_benthos is FALSE (years modelled separately), and here
-the benthos years are pooled. -->
-
 ### Sand
 
 ```{=latex}
@@ -239,10 +233,18 @@ the benthos years are pooled. -->
 
 ```{r}
 #| fig-width: 8
-#| fig-height: 5.5
+#| fig-height: 5
 #| fig-cap: "Sand: spatial plots of distribution probability and uncertainty from stereo-BRUV groundtruthing. Ningaloo Marine Park (Commonwealth). Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
 img <- png::readPNG(here("plots/ningaloo/habitat/ningaloo_predicted-individual-habitat_sand_2019_2021_2022_2024.png"))
 grid::grid.raster(img)
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-cap: "Sand: modelled (predicted) probability of occurrence from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024."
+p_control <- readRDS(here("plots/ningaloo/habitat/ningaloo_control-plot_sand.rds"))
+p_control
 ```
 
 {{< pagebreak >}}
@@ -257,23 +259,23 @@ grid::grid.raster(img)
 
 ```{r}
 #| fig-width: 8
-#| fig-height: 5.5
+#| fig-height: 5
 #| fig-cap: "Sessile invertebrates: spatial plots of distribution probability and uncertainty from stereo-BRUV groundtruthing. Ningaloo Marine Park (Commonwealth). Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
 img <- png::readPNG(here("plots/ningaloo/habitat/ningaloo_predicted-individual-habitat_sessile-invertebrates_2019_2021_2022_2024.png"))
 grid::grid.raster(img)
 ```
 
+```{r}
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-cap: "Sessile invertebrates: modelled (predicted) probability of occurrence from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024."
+p_control <- readRDS(here("plots/ningaloo/habitat/ningaloo_control-plot_sessile-invertebrates.rds"))
+p_control
+```
+
 {{< pagebreak >}}
 
 ## Benchmarks of demersal fish natural values
-
-<!-- Fish years are pooled into a single combined prediction (see
-06_model-data_fish.R), so there is no per-year fish control plot (SST-vs-year
-comparison) anywhere in this section - it compares each year's prediction
-against an SST time series, which has nothing to compare once there is only
-one pooled prediction. The SAC and top-species bar plots below are built from
-raw per-sample survey data, not the pooled model, and are still faceted by the
-real survey years (2019, 2021, 2022, 2024). -->
 
 ### Survey effort
 
@@ -307,6 +309,14 @@ p_bubble
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
+#| fig-cap: "Demersal fish - Species richness: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024."
+p_control <- readRDS(here("plots/ningaloo/fish/ningaloo_control-plot_species-richness-per-bruv.rds"))
+p_control
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3
 #| fig-cap: "Demersal fish - Species richness: species accumulation curve by year from stereo-BRUV groundtruthing. Ningaloo Marine Park (Commonwealth)."
 p_bar <- readRDS(here("plots/ningaloo/fish/ningaloo_SAC-sample.rds"))
 p_bar
@@ -330,6 +340,14 @@ grid::grid.raster(img)
 
 ```{=latex}
 \stepcounter{metric}
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Demersal fish - Total abundance: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024."
+p_control <- readRDS(here("plots/ningaloo/fish/ningaloo_control-plot_total-abundance-per-bruv.rds"))
+p_control
 ```
 
 ```{r}
@@ -360,6 +378,14 @@ grid::grid.raster(img)
 
 
 ```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024. \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
+p_control <- readRDS(here("plots/ningaloo/fish/ningaloo_control-plot_large-reef-fish-index-biomass-g-per-bruv.rds"))
+p_control
+```
+
+```{r}
 #| fig-width: 8
 #| fig-height: 3.7
 #| fig-cap: "Demersal fish - Large Reef Fish Index\\*: top 10 greatest biomass species (pooled across deployments) from stereo-BRUV groundtruthing. Ningaloo Marine Park (Commonwealth). \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
@@ -384,6 +410,14 @@ grid::grid.raster(img)
 ```
 
 
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Demersal fish - Reef Fish Thermal Index: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2019-2024), plotted at 2024, with sea surface temperature (black line, grey band = SD) overlaid."
+p_control <- readRDS(here("plots/ningaloo/fish/ningaloo_control-plot_community-thermal-index-c.rds"))
+p_control
+```
 
 ```{r}
 #| fig-width: 8.5
@@ -484,8 +518,8 @@ ggplot object so it re-flows to whatever size you give it. -->
 ### Other shark and ray species
 
 ```{r}
-#| fig-width: 18
-#| fig-height: 18
+#| fig-width: 15
+#| fig-height: 16.5
 #| fig-cap: "Occurrence of shark and ray species that are not threatened in stereo-BRUV imagery. Points are scaled by abundance (MaxN) and coloured by survey year; grey points show every stereo-BRUV deployment, so a panel with no coloured points is a genuine absence rather than an absence of sampling. Commonwealth and state marine park boundaries are shown. The red line delimits state and commonwealth waters."
 readRDS(here("plots/ningaloo/fish/ningaloo_non-threatened-species-occurrence_page1_2019-2021-2022-2024.rds"))
 ```

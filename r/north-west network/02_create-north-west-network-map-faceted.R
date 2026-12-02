@@ -211,7 +211,7 @@ make_zone_panel <- function(plot_limits, mp_amp, mp_state, mp_ipa = NULL,
     geom_sf(data = aus, fill = "seashell2", colour = "grey80", linewidth = 0.1) +
 
     # Australian Marine Parks (Commonwealth) — legend sits first (order = 1)
-    geom_sf(data = mp_amp, aes(fill = zone), colour = NA, alpha = 0.8) +
+    geom_sf(data = dplyr::arrange(mp_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
     scale_fill_manual(name   = "Australian Marine Parks",
                       guide  = guide_legend(order = 1, ncol = 1,
                                             title.position = "top"),

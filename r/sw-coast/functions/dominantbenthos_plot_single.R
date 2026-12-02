@@ -61,7 +61,7 @@ dominantbenthos_plot_single <- function(pred_plot, prediction_limits, habitat_lo
     scale_colour_manual(values = with(wasanc, setNames(colour, zone))) +
     ggnewscale::new_scale_color() +
     geom_sf(
-      data = marine_parks_amp,
+      data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
       aes(colour = zone),
       fill         = NA,
       show.legend  = FALSE,

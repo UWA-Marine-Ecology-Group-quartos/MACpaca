@@ -61,13 +61,13 @@ include_graphics(here("plots/ningaloo/pressures/ningaloo_oceanography_time-serie
 ```
 
 ```{r}
-#| out-width: "90%"
+#| out-width: "95%"
 #| fig-cap: "Sea level anomaly, as an index of upwelling, at the scale of Ningaloo Marine Park. Heatmap values represent high (yellow) and low (blue) bimonthy sea level anomaly (SLA). Grey polygons represent State spatial management and Australian Marine Park boundaries."
 include_graphics(here("plots/ningaloo/pressures/ningaloo_SLA.png"))
 ```
 
 ```{r}
-#| out-width: "90%"
+#| out-width: "95%"
 #| fig-cap: "Sea surface temperature at the scale of Ningaloo Marine Park. Heatmap values represent high (yellow) and low (blue) bimonthy sea surface temperature (SST). Grey polygons represent State spatial management and Australian Marine Park boundaries."
 include_graphics(here("plots/ningaloo/pressures/ningaloo_SST.png"))
 ```

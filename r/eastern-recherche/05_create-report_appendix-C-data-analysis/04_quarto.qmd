@@ -2,6 +2,8 @@
 title: "Appendix C - Eastern Recherche Marine Park Data Analysis Report"
 subtitle: "South-west Marine Parks Network"
 abstract-title: ""
+filters:
+  - appendix-c-numbering.lua
 format:
   pdf:
     output-file: "Project 4.21-Eastern Recherche-3-Appendix C-q-Data analysis.pdf"
@@ -21,16 +23,54 @@ format:
         \renewcommand{\arraystretch}{1.35}
         \floatplacement{table}{H}
         \floatplacement{figure}{H}
-        % Appendix C numbers floats as "C <section>.<n>". The section counter is
-        % managed by hand (\stepcounter{sec} before each heading) because Quarto
-        % renders unnumbered headings, which do not advance \thesection.
-        \newcounter{sec}
-        \counterwithin*{figure}{sec}
-        \counterwithin*{table}{sec}
-        \renewcommand{\thefigure}{C \arabic{sec}.\arabic{figure}}
-        \renewcommand{\thetable}{C \arabic{sec}.\arabic{table}}
+        \newcounter{parentfig}
+        \renewcommand{\thefigure}{C.\arabic{figure}}
+        \renewcommand{\thetable}{C.\arabic{table}}
         \captionsetup{format=plain, indention=0pt}
-toc: false
+  html:
+    date: today
+    date-format: "D MMMM YYYY"
+    published-title: "Updated"
+    abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
+    output-file: "Project 4.21-Eastern Recherche-3-Appendix C-q-Data analysis.html"
+    fig-dpi: 96
+    embed-resources: true
+    include-in-header:
+      text: |
+        <style>
+          caption,
+          .gt_caption,
+          .table-caption,
+          figcaption,
+          .figure-caption,
+          .quarto-float-caption,
+          .quarto-float-caption-top,
+          .quarto-float-tbl figcaption {
+            text-align: justify !important;
+            text-justify: inter-word;
+            hyphens: auto;
+          }
+        </style>
+    include-after-body:
+      text: |
+        <script>
+        // appendix-c-numbering.lua only numbers figures - tables are prefixed
+        // here, flat as C.<n> to match the PDF's \thetable.
+        (function () {
+          var tbl = 0;
+          document.querySelectorAll("#quarto-document-content figcaption.quarto-float-tbl").forEach(function (el) {
+            tbl += 1;
+            // el.innerHTML re-serialises a non-breaking space as the literal
+            // "&nbsp;" entity text, not a whitespace character, so \s alone
+            // does not match it - match either form here.
+            el.innerHTML = el.innerHTML.replace(
+              /^(\s*Table(?:\s|&nbsp;)+)\d+/,
+              "$1C." + tbl
+            );
+          });
+        })();
+        </script>
+toc: true
 execute:
   echo: false
   warning: false
@@ -55,32 +95,101 @@ source("02_load-model-selection.R")
 # directory to this folder, so the relative path resolves during render.
 source("Gt_model_tables.R")
 
+# Significance tables at the end of the appendix - see Gt_stats_tables.R.
+# Sourced after Gt_model_tables.R, which it reuses helpers from.
+source("Gt_stats_tables.R")
+
 habitat_table <- get_habitat_report_table()
 fish_table    <- get_fish_report_table()
 
-figdir <- file.path(appc_out, "figures")
+figdir_src <- file.path(appc_out, "figures")
+
+# HTML cannot load an image by absolute filesystem path the way LaTeX can, so
+# each figure is copied into a `figures/` folder beside this document and
+# referenced relatively. That path works for both output formats.
+figdir_local <- "figures"
+dir.create(figdir_local, showWarnings = FALSE)
 
 fig <- function(f) {
-  p <- file.path(figdir, paste0(name, "_", f))
-  if (!file.exists(p)) stop("Figure not found: ", p, "\nRun 03_create-figures.R first.")
-  p
+  src <- file.path(figdir_src, paste0(name, "_", f))
+  if (!file.exists(src)) stop("Figure not found: ", src, "\nRun 03_create-figures.R first.")
+  dest <- file.path(figdir_local, paste0(name, "_", f))
+  file.copy(src, dest, overwrite = TRUE)
+  dest
 }
+
+# Survey years. `config$years` is the FISH year list - the fish figure shows a
+# single year from it and must match factor_ref in 03_create-figures.R.
+# The benthos pooling can cover more years (a BOSS-only campaign contributes
+# benthos but no fish), so the habitat caption reads the true set written by
+# 01_fit-final-models.R rather than the config.
+curve_years  <- as.character(sort(unlist(config$years)))
+curve_year   <- curve_years[1]
+curve_status <- "open to fishing"
+
+benthos_years <- readRDS(file.path(appc_out, paste0(name, "_benthos-years.rds")))
+
+list_and <- function(x) {
+  if (!length(x)) return("")
+  if (length(x) == 1) return(x)
+  paste0(paste(utils::head(x, -1), collapse = ", "), " and ", utils::tail(x, 1))
+}
+
+benthos_years_note <- paste0("Benthic samples from ", list_and(benthos_years),
+                             " are pooled, because the campaigns sample ",
+                             "different areas and a survey-year term would ",
+                             "read as a spatial difference rather than change ",
+                             "through time.")
+
+# Model selection did not keep the same factor terms for every fish metric -
+# species richness dropped year, CTI dropped status. The response curves are
+# therefore only conditioned on those factors where the model contains them, so
+# the caption is assembled from the fitted objects rather than hard-coded. If a
+# future selection keeps year and status everywhere, `curve_hold_note` collapses
+# to an empty string and the sentence reads exactly as it did before.
+fish_models <- load_final_models()$fish
+
+# Drop the trailing footnote marker - it only belongs on the first mention.
+plain_label <- function(keys) sub("\\*$", "", unname(response_labels[keys]))
+
+dropped_by <- function(tm) {
+  keys <- names(fish_models)[
+    !vapply(fish_models, function(m) tm %in% gam_predictor_set(m), logical(1))
+  ]
+  plain_label(keys)
+}
+
+no_year   <- dropped_by("year")
+no_status <- dropped_by("status")
+
+curve_hold_clauses <- c(
+  if (length(no_year))   paste0("year was not retained for ", list_and(no_year)),
+  if (length(no_status)) paste0("zone status was not retained for ", list_and(no_status))
+)
+
+curve_hold_note <- if (length(curve_hold_clauses)) {
+  paste0(" These terms are held only where model selection retained them: ",
+         list_and(curve_hold_clauses), ".")
+} else ""
+
 ```
 
-```{=latex}
-\stepcounter{sec}
-```
+# Data Analysis
 
-# Benthic ecosystem extent
+Statistical methods and model selection results underpinning the natural values
+reported in Appendix A.
+
+{{< pagebreak >}}
+
+## Benthic ecosystem extent
 
 ```{r}
 #| label: tbl-c1-1
-#| tbl-cap: 'Habitat model selection results. Top generalised additive models (GAMs) for predicting the probability of occurrence of key habitats from full subset analyses. Differences between the lowest reported corrected Akaike Information Criterion ($\Delta$AICc), AICc weight ($\omega$AICc), variance explained (R$^2$) and effective degrees of freedom (EDF) are reported for model comparison. Model selection was based on the most parsimonious model (fewest variables - shown in bold) within two units of the lowest AICc.'
+#| tbl-cap: 'Habitat model selection results. Top generalised additive models (GAMs) for predicting the probability of occurrence of key habitats from full subset analyses. Differences between the lowest reported corrected Akaike Information Criterion ($\Delta$AICc), AICc weight ($\omega$AICc), variance explained (R$^2$) and effective degrees of freedom (EDF) are reported for model comparison. Model selection was based on the most parsimonious model (fewest variables - shown in bold) within two units of the lowest AICc. Benthic samples are pooled across survey years, so survey year was not offered as a candidate predictor.'
 build_habitat_model_table(habitat_table)
 ```
 
 ```{r}
-#| label: fig-c1-1
 #| out-width: "85%"
 #| fig-align: center
 #| fig-cap: 'Variable importance scores for predicting the probability of occurrence of main habitat categories. Response variables included in the most parsimonious top model are indicated (X), with the colour gradient representing positive (red), zero (white) and negative (blue) relationships.'
@@ -89,21 +198,34 @@ knitr::include_graphics(fig("habitat-importance.png"))
 
 {{< pagebreak >}}
 
+<!--
+If combine_benthos is ever switched back to FALSE for this park, the habitat
+response curves split into one figure per survey year and are numbered
+C.<parent>.<n>. Restore the block below around the per-year figures, and
+restore the `for (yr in year_levels)` loop in 03_create-figures.R.
+
+```{=latex}
+\setcounter{parentfig}{\numexpr\value{figure}+1\relax}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{C.\arabic{parentfig}.\arabic{figure}}
+```
+... the per-year figure chunks ...
+```{=latex}
+\setcounter{figure}{\value{parentfig}}
+\renewcommand{\thefigure}{C.\arabic{figure}}
+```
+-->
+
 ```{r}
-#| label: fig-c1-2
 #| out-width: "100%"
 #| fig-align: center
-#| fig-cap: 'Plots of the most parsimonious model found to predict the probability of occurrence of key habitat types. Individual panes display the predicted relationships between model covariates and the probability of occurrence of each habitat class. Solid lines represent predicted Generalized Additive Model (GAM) fits with other variables held constant at their mean value. Dashed lines represent upper and lower standard error bounds around the prediction, and points represent the observed data.'
+#| fig-cap: !expr paste0('Plots of the most parsimonious model found to predict the probability of occurrence of key habitat types. ', benthos_years_note, ' Individual panes display the predicted relationships between model covariates and the probability of occurrence of each habitat class. Solid lines represent predicted Generalized Additive Model (GAM) fits with other variables held constant at their mean value. Dashed lines represent upper and lower standard error bounds around the prediction, and points represent the observed data.')
 knitr::include_graphics(fig("habitat-response-curves.png"))
 ```
 
 {{< pagebreak >}}
 
-```{=latex}
-\stepcounter{sec}
-```
-
-# Demersal fish assemblage
+## Demersal fish assemblage
 
 ```{r}
 #| label: tbl-c2-1
@@ -112,7 +234,6 @@ build_fish_model_table(fish_table)
 ```
 
 ```{r}
-#| label: fig-c2-1
 #| out-width: "85%"
 #| fig-align: center
 #| fig-cap: 'Variable importance scores for predicting the probability of demersal fish metrics. Response variables included in the most parsimonious top model are indicated (X), with the colour gradient representing positive (red), zero (white) and negative (blue) relationships. \*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays.'
@@ -122,9 +243,9 @@ knitr::include_graphics(fig("fish-importance.png"))
 {{< pagebreak >}}
 
 ```{r}
-#| label: fig-c2-2
-#| out-width: "95%"
+#| out-width: "75%"
+#| out-height: "80%"
 #| fig-align: center
-#| fig-cap: 'Plots of the best model found to predict the probability of occurrence of key fish groups. Individual panes display the predicted relationships between model covariates and each demersal fish metric. Solid lines represent predicted Generalized Additive Model (GAM) fits with other variables held constant at their mean value. Dashed lines represent upper and lower standard error bounds around the prediction, and points represent the observed data. \*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays.'
+#| fig-cap: !expr paste0('Plots of the best model found to predict the probability of occurrence of key fish groups. Individual panes display the predicted relationships between model covariates and each demersal fish metric. Solid lines represent predicted Generalized Additive Model (GAM) fits with other variables held constant at their mean value, with year held at ', curve_year, ' and zone status held at areas ', curve_status, '.', curve_hold_note, ' Dashed lines represent upper and lower standard error bounds around the prediction, and points represent the observed data from all survey years and zones. \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays.')
 knitr::include_graphics(fig("fish-response-curves.png"))
 ```

@@ -86,7 +86,7 @@ fishmetric_plot <- function(metric_name,
       scale_colour_manual(values = with(wasanc, setNames(colour, zone))),
       ggnewscale::new_scale_color(),
       geom_sf(
-        data = marine_parks_amp,
+        data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
         aes(colour = zone),
         fill = NA,
         show.legend = FALSE,
@@ -98,7 +98,7 @@ fishmetric_plot <- function(metric_name,
         values = with(marine_parks_amp, setNames(colour, zone))
       ),
       scale_x_continuous(breaks = scales::breaks_width(0.6)),
-      scale_y_continuous(breaks = scales::breaks_width(0.8)),
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.1, 0.5, 0.9) * (prediction_limits[4] - prediction_limits[3]), 1)),
       coord_sf(
         xlim = c(prediction_limits[1], prediction_limits[2]),
         ylim = c(prediction_limits[3], prediction_limits[4]),

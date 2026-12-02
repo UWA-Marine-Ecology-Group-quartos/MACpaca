@@ -102,7 +102,7 @@ categoricalhabitat_plot_multi <- function(dat_list, prediction_limits, habitat_l
     geom_sf(data = ausc, fill = "seashell2", colour = "grey80", linewidth = 0.5) +
     ggnewscale::new_scale_color() +
     geom_sf(
-      data        = amp_by_year,
+      data        = dplyr::arrange(amp_by_year, grepl("National Park", zone)),
       aes(colour  = zone),
       fill        = NA,
       linewidth   = 0.8,

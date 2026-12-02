@@ -140,7 +140,7 @@ bubble_plots <- function(dat,
         option = "viridis",
         guide  = guide_legend()
       ) +
-      scale_size_continuous(
+      scale_size_continuous(breaks = function(x) unique(round(pretty(x))), 
         name  = legend_title,
         range = size_range
       ) +

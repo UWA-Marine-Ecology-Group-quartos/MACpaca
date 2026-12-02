@@ -118,7 +118,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       ),
       geom_sf(data = ausc, fill = "seashell2", colour = "black", linewidth = 0.2),
       geom_sf(
-        data        = amp_this_year,
+        data        = dplyr::arrange(amp_this_year, grepl("National Park", zone)),
         aes(colour  = zone),
         fill        = NA,
         show.legend = show_park_legend,

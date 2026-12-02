@@ -73,7 +73,7 @@ depth_contours <- bathy[["geoscience_depth"]] %>%
   st_as_sf()
 
 p_bubble <- ggplot() +
-  geom_sf(data = parks_cropped, aes(fill = zone), colour = NA, alpha = 0.35) +
+  geom_sf(data = dplyr::arrange(parks_cropped, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.35) +
   geom_sf(data = depth_contours, colour = "grey60", linewidth = 0.2) +
   geom_point(data = dplyr::filter(pots, count == 0),
              aes(x = longitude_dd, y = latitude_dd),

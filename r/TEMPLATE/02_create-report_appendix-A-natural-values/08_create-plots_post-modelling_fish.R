@@ -804,8 +804,8 @@ ggsave(
 b20_plot_mixed <- b20 %>%
   semi_join(b20.10, by = c("year", "scientific_name")) %>%
   filter(
-    (year == years[1] & status == "Combined") |
-      (year == years[2] & status %in% c("Fished", "No-Take"))
+    (as.numeric(as.character(year)) < 2018 & status == "Combined") | # Pre-zoning years combined
+      (as.numeric(as.character(year)) >= 2018 & status %in% c("Fished", "No-Take"))
   ) %>%
   mutate(
     status = if_else(status %in% c("Combined", "Fished"), "Open", status),
