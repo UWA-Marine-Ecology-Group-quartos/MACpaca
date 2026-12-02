@@ -37,14 +37,14 @@ location_plot <- function(plot_limits, study_limits, annotation_labels) {
                colour = "black") +
     geom_text(data = annotation_labels,
               aes(x = x, y = y, label = label),
-              size = 1.65,
+              size = 3,
               fontface = "italic",
               nudge_y = -0.03) +
     # <<< END NEW >>>
 
     annotate("rect", xmin = study_limits[1], xmax = study_limits[2], ymin = study_limits[3], ymax = study_limits[4],
              fill = NA, colour = "goldenrod2", linewidth = 0.4) +
-    coord_sf(xlim = c(plot_limits[1], plot_limits[2]), ylim = c(plot_limits[3], plot_limits[4]), crs = 4326) +
+    coord_sf(xlim = c(plot_limits[1], plot_limits[2]), ylim = c(plot_limits[3], plot_limits[4]), crs = 4326, expand = FALSE) +
     theme_minimal()
 
   # inset map
@@ -60,5 +60,6 @@ location_plot <- function(plot_limits, study_limits, annotation_labels) {
           panel.grid.major = element_blank(),
           panel.border = element_rect(colour = "grey70"))
 
-  (p1.1 / p1) + plot_layout(heights = c(0.45, 1))
+  patchwork::wrap_plots(p1.1, p1, ncol = 1, nrow = 2, heights = c(0.45, 1))
+
 }

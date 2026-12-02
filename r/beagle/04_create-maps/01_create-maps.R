@@ -46,6 +46,8 @@ sapply(file.sources, source, .GlobalEnv)
 
 # TODO Set cropping extent - larger than most zoomed out plot
 e <- ext(145.8295, 148.1605, -40.0882, -38.53088)
+#(146.41, 147.58, -39.639, -38.98)
+
 
 # Load necessary spatial files
 sf_use_s2(T)
@@ -95,7 +97,7 @@ cwatr <- st_read("data/south-west network/spatial/shapefiles/amb_coastal_waters_
   st_crop(e)
 
 # Bathymetry data
-bathy <- rast("data/south-west network/spatial/rasters/AusBathyTopo__Australia__2024_250m_MSL_cog.tif") %>%
+bathy <- rast("data/south-west network/spatial/rasters/AusBathyTopo_Australia_2026_250m_MSL_cog.tif") %>%
   crop(e) %>%
   clamp(upper = 0, values = F)
 names(bathy) <- "Depth"
@@ -111,7 +113,7 @@ bathdf <- as.data.frame(bathy, xy = T)
 
 # 1. Location overview plot
 # Set plot inputs
-plot_limits <- c(145.8295, 148.1605, -40.0882, -38.5308) # TODO Extent of the main plot
+plot_limits <- c(145.8295, 148.1605, -40.0882, -38.53088) # TODO Extent of the main plot
 study_limits <- c(146.41, 147.58, -39.639, -38.98) # TODO Extent of sampling
 annotation_labels <- data.frame(x = c(147.32768512820624, 146.98513770318644, 146.3897652901061), # TODO Labels for annotation e.g. nearby towns
                                 y = c(-39.47277252941975, -39.218907889490175, -39.1042783147102854),
