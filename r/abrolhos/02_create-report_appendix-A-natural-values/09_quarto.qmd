@@ -7,7 +7,7 @@ format:
     include-in-header:
       text: |
         \titlehead{\small Updated: \the\day\space\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\space\the\year\\ \href{https://uwa-marine-ecology-group-quartos.github.io/MACpaca/}{MACpaca}}
-    output-file: "Project 4.21-[TEMPLATE]-2-Appendix A-q-Natural values.pdf"
+    output-file: "Abrolhos Marine Park-Appendix A-Natural values.pdf"
 toc: true
 execute:
   echo: false

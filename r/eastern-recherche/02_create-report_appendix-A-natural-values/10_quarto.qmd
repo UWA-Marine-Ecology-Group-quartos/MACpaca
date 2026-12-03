@@ -6,7 +6,7 @@ filters:
   - figure-numbering.lua
 format:
   pdf:
-    output-file: "Project 4.21-Eastern Recherche-2-Appendix A-q-Natural values.pdf"
+    output-file: "Eastern Recherche Marine Park-Appendix A-Natural values.pdf"
     fig-pos: 'H'
     geometry: 
       - top=2cm
@@ -32,7 +32,7 @@ format:
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-Eastern Recherche-2-Appendix A-q-Natural values.html"
+    output-file: "Eastern Recherche Marine Park-Appendix A-Natural values.html"
     fig-dpi: 96
     toc-expand: 2
     include-in-header:

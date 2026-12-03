@@ -17,7 +17,7 @@ config <- yaml::read_yaml(file.path(script_dir, "00_config.yml"))
 name <- config$name
 park <- config$park
 
-base_name <- "Project 4.21-Ningaloo-2-Appendix B-q-Pressures"
+base_name <- "Ningaloo Marine Park-Appendix B-Pressures"
 
 # Make sure Australian marine parks is set to working directory
 src_dir  <- paste0("r/", park, "/03_create-report_appendix-B-pressures")

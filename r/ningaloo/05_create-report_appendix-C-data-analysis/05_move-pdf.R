@@ -15,8 +15,8 @@ config <- yaml::read_yaml(
 name <- config$name
 park <- config$park
 
-pdf_name <- "Project 4.21-Ningaloo-3-Appendix C1-q-Data analysis.pdf"
-html_name <- "Project 4.21-Ningaloo-3-Appendix C1-q-Data analysis.html"
+pdf_name <- "Ningaloo Marine Park-Appendix C1-Data analysis.pdf"
+html_name <- "Ningaloo Marine Park-Appendix C1-Data analysis.html"
 html_files_dir <- "04_quarto_files" # supporting folder Quarto generates alongside the HTML
 
 source_dir <- paste0(

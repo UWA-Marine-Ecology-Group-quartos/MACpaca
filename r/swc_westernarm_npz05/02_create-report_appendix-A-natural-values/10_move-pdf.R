@@ -18,8 +18,8 @@ name <- config$name
 park <- config$park
 
 # Quarto output names - must match the `output-file:` entries in the qmd YAML
-pdf_name  <- "Project 4.21-SWC-western-arm-2-Appendix A2-q-Natural values.pdf"
-html_name <- "Project 4.21-SWC-western-arm-2-Appendix A2-q-Natural values.html"
+pdf_name  <- "South-west Corner Marine Park-Western Arm-Appendix A2-Natural values.pdf"
+html_name <- "South-west Corner Marine Park-Western Arm-Appendix A2-Natural values.html"
 
 # The appendix folder is wherever this script lives, so the npz build
 # (r/swc_westernarm_npz05/...) is picked up without editing a hard-coded path.

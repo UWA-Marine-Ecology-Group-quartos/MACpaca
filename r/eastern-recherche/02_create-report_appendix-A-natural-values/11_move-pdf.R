@@ -31,7 +31,7 @@ park <- config$park
 report_name <- if (!is.null(config$report_name)) {
   config$report_name
 } else {
-  "Project 4.21-Eastern Recherche-2-Appendix A-q-Natural values"
+  "Eastern Recherche Marine Park-Appendix A-Natural values"
 }
 
 pdf_name  <- paste0(report_name, ".pdf")

@@ -6,4 +6,4 @@ large_mm:    100            # must match Appendix A config
 
 # Appendix C output name. Must match the `output-file:` in 02_quarto.qmd,
 # minus the extension.
-report_name: "Project 4.21-Abrolhos-Lobster-Appendix C-q-Data analysis"
+report_name: "Abrolhos Marine Park-Lobster-Appendix C-Data analysis"

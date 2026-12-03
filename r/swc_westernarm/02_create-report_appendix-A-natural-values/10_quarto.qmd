@@ -6,7 +6,7 @@ filters:
   - figure-numbering.lua
 format:
   pdf:
-    output-file: "Project 4.21-SWC-western-arm-2-Appendix A1-q-Natural values.pdf"
+    output-file: "South-west Corner Marine Park-Western Arm-Appendix A1-Natural values.pdf"
     fig-pos: 'H'
     geometry: 
       - top=2cm
@@ -31,7 +31,7 @@ format:
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-SWC-western-arm-2-Appendix A1-q-Natural values.html"
+    output-file: "South-west Corner Marine Park-Western Arm-Appendix A1-Natural values.html"
     fig-dpi: 96
     include-in-header:
       text: |

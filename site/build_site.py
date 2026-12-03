@@ -27,7 +27,7 @@ SITE_SRC = ROOT / "site"
 QUARTOS = ROOT / "quartos"
 OUT = ROOT / "_site"
 
-REPORT_RE = re.compile(r"Appendix\s+([A-Z]\d*)-q-(.+)$", re.IGNORECASE)
+REPORT_RE = re.compile(r"Appendix\s+([A-Z]\d*)-(?:q-)?(.+)$", re.IGNORECASE)
 OTHER_NETWORK = {"id": "other", "name": "Other sites"}
 
 

@@ -18,8 +18,8 @@ name <- config$name
 park <- config$park
 
 # Quarto output names - must match the `output-file:` entries in the qmd YAML
-pdf_name  <- "Project 4.21-Ningaloo-2-Appendix A2-q-Natural values.pdf"
-html_name <- "Project 4.21-Ningaloo-2-Appendix A2-q-Natural values.html"
+pdf_name  <- "Ningaloo Marine Park-Appendix A2-Natural values.pdf"
+html_name <- "Ningaloo Marine Park-Appendix A2-Natural values.html"
 
 # The appendix folder is wherever this script lives, so the npz build
 # (r/ningaloo_npz02/...) is picked up without editing a hard-coded path.

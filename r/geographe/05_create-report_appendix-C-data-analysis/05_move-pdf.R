@@ -16,8 +16,8 @@ name <- config$name
 park <- config$park
 
 # TODO Change pdf_name/html_name to your quarto output names
-pdf_name <- "Project 4.21-Geographe-3-Appendix C-q-Data analysis.pdf"
-html_name <- "Project 4.21-Geographe-3-Appendix C-q-Data analysis.html"
+pdf_name <- "Geographe Marine Park-Appendix C-Data analysis.pdf"
+html_name <- "Geographe Marine Park-Appendix C-Data analysis.html"
 html_files_dir <- "04_quarto_files" # supporting folder Quarto generates alongside the HTML
 
 # TODO Check the drive letter and the appendix-C folder name match your machine
