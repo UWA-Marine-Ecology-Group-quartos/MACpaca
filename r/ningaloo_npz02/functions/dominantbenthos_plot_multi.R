@@ -55,7 +55,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
   # ------------------------------------------------------------
   theme_left <- theme(
     axis.title        = element_blank(),
-    axis.text         = element_text(size = 9),
+    axis.text         = element_text(size = 11),
     axis.ticks        = element_line(linewidth = 0.2),
     panel.grid.major  = element_line(linewidth = 0.2, colour = "grey85"),
     panel.grid.minor  = element_blank(),
@@ -137,8 +137,8 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
         override.aes = list(fill = NA, linewidth = 1),
         title.theme  = element_text(size = 9, face = "bold")
       )),
-      scale_x_continuous(breaks = scales::breaks_width(0.1)),
-      scale_y_continuous(breaks = scales::breaks_width(0.1)),
+      scale_x_continuous(breaks = c(113.45, 113.6)),
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 1)),
       coord_sf(
         xlim   = c(prediction_limits[1], prediction_limits[2]),
         ylim   = c(prediction_limits[3], prediction_limits[4]),
@@ -150,7 +150,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       y_theme,
       x_theme,
       theme(
-        plot.title = element_text(hjust = 0.5, face = "bold", size = 11)
+        plot.title = element_text(hjust = 0.5, face = "bold", size = 17)
       )
     )
   }
@@ -228,7 +228,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       annotate(
         "text", x = 0.5, y = 0.5,
         label = label, angle = 90,
-        fontface = "bold", size = 3.5
+        fontface = "bold", size = 5
       )
   }
 
@@ -262,10 +262,10 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       legend.box           = "horizontal",
       legend.box.just      = "centre",
       legend.justification = "centre",
-      legend.title         = element_text(size = 9, margin = margin(b = 2, r = 3)),
-      legend.text          = element_text(size = 8),
-      legend.key.height    = unit(0.3, "cm"),
-      legend.key.width     = unit(0.35, "cm"),
+      legend.title         = element_text(size = 12, vjust = 0.5, margin = margin(r = 3)),
+      legend.text          = element_text(size = 11),
+      legend.key.height    = unit(0.35, "cm"),
+      legend.key.width     = unit(0.45, "cm"),
       legend.spacing.x     = unit(1, "mm"),
       legend.spacing.y     = unit(0.5, "mm"),
       legend.spacing       = unit(0.5, "mm"),
@@ -274,7 +274,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       plot.margin          = margin(2, 2, 2, 2, unit = "mm")
     )
 
-  p_out <- cowplot::plot_grid(p_out, marine_park_legend(), ncol = 1, rel_heights = c(1, 0.145))
+  p_out <- cowplot::plot_grid(p_out, marine_park_legend(text_size = 14), ncol = 1, rel_heights = c(1, 0.145))
 
   return(p_out)
 }

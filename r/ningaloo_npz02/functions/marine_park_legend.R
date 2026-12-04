@@ -1,4 +1,4 @@
-marine_park_legend <- function() {
+marine_park_legend <- function(text_size = 10) {
 
   ngari_colours <- wasanc %>%
     sf::st_drop_geometry() %>%
@@ -39,8 +39,8 @@ marine_park_legend <- function() {
       legend.position  = "bottom",
       legend.direction = "vertical",
       legend.box       = "horizontal",
-      legend.text      = element_text(size = 10),
-      legend.title     = element_text(size = 10, face = "bold")
+      legend.text      = element_text(size = text_size),
+      legend.title     = element_text(size = text_size, face = "bold")
     )
 
   cowplot::get_legend(p)

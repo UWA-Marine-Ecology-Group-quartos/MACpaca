@@ -23,14 +23,14 @@ name <- config$name
 park <- config$park
 
 # TODO Set the extent of the study
-e <- ext(115.04, 115.60, -33.67, -33.346)
+e <- ext(112.96, 113.34, -27.24, -27.01)
 
 # Read in shapefile data for maps
 aus <- st_read("data/south-west network/spatial/shapefiles/aus-shapefile-w-investigator-stokes.shp")
 ausc <- st_crop(aus, e)
 
 marine_parks <- st_read("data/south-west network/spatial/shapefiles/western-australia_marine-parks-all.shp") %>%
-  dplyr::filter(name %in% c("Geographe", "Ngari Capes")) # TODO select relevant parks
+  dplyr::filter(name %in% c("Abrolhos", "Abrolhos Islands"))
 marine_parks <- st_crop(marine_parks, e)
 
 # Spatial plots
@@ -41,10 +41,12 @@ names(sst)
 sst <- sst[[c("Jan", "Mar", "May", "Jul", "Sep", "Nov")]]
 names(sst)
 
-prediction_limits = c(115.05, 115.592, -33.67, -33.346)
+prediction_limits = c(113, 113.3, -27.2, -27.05)
 
 plot_sst(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  theme(axis.text = element_text(size = 6)) +
+  scale_x_continuous(breaks = scales::breaks_width(0.2)) +
+  scale_y_continuous(breaks = scales::breaks_width(0.1))
 
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_SST.png"),
@@ -69,7 +71,9 @@ sla <- rast(paste0("data/", park, "/spatial/oceanography/", name, "_SLA_raster.r
 names(sla)
 
 plot_sla(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  theme(axis.text = element_text(size = 6)) +
+  scale_x_continuous(breaks = scales::breaks_width(0.2)) +
+  scale_y_continuous(breaks = scales::breaks_width(0.1))
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_SLA.png"),
        height = 4.5, width = 8, dpi = 600, bg = "white", units = "in")
@@ -79,7 +83,9 @@ dhw <- rast(paste0("data/", park, "/spatial/oceanography/", name, "_DHW_raster.r
 names(dhw)
 
 plot_dhw(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  theme(axis.text = element_text(size = 6)) +
+  scale_x_continuous(breaks = scales::breaks_width(0.2)) +
+  scale_y_continuous(breaks = scales::breaks_width(0.1))
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_DHW.png"),
        height = 3.5, width = 8, dpi = 600, bg = "white", units = "in")

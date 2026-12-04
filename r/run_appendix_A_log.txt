@@ -1,0 +1,46 @@
+Started 2026-12-04 14:08:55 
+14:08:55  Quarto: C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe 
+14:09:27  abrolhos_big-bank | 08 | OK 
+14:09:49  abrolhos_big-bank | render pdf | OK 
+14:10:09  abrolhos_big-bank | render html | OK 
+14:10:09  abrolhos_big-bank | move | OK 
+14:10:25  abrolhos_clio-bank | 08 | OK 
+14:10:49  abrolhos_clio-bank | render pdf | OK 
+14:11:11  abrolhos_clio-bank | render html | OK 
+14:11:11  abrolhos_clio-bank | move | OK 
+14:11:38  abrolhos_shallow-bank | 08 | OK 
+14:12:08  abrolhos_shallow-bank | render pdf | OK 
+14:12:39  abrolhos_shallow-bank | render html | OK 
+14:12:40  abrolhos_shallow-bank | move | OK 
+14:13:27  eastern-recherche | 08 | OK 
+14:13:55  eastern-recherche | render pdf | OK 
+14:14:26  eastern-recherche | render html | OK 
+14:14:26  eastern-recherche | move | OK 
+14:15:22  geographe | 08 | OK 
+14:15:54  geographe | render pdf | OK 
+14:16:33  geographe | render html | OK 
+14:16:33  geographe | move | OK 
+14:17:09  ningaloo | 08 | OK 
+14:17:35  ningaloo | render pdf | OK 
+14:18:14  ningaloo | render html | OK 
+14:18:14  ningaloo | move | OK 
+14:19:04  ningaloo_npz02 | 08 | OK 
+14:19:36  ningaloo_npz02 | render pdf | OK 
+14:20:15  ningaloo_npz02 | render html | OK 
+14:20:15  ningaloo_npz02 | move | OK 
+14:25:50  sw-coast | 08 | OK 
+14:28:02  sw-coast | render pdf | OK 
+14:32:49  sw-coast | render html | OK 
+14:32:49  sw-coast | move | OK 
+14:33:48  swc_easternarm | 08 | OK 
+14:34:15  swc_easternarm | render pdf | OK 
+14:34:44  swc_easternarm | render html | OK 
+14:34:44  swc_easternarm | move | OK 
+14:36:09  swc_westernarm | 08 | OK 
+14:36:41  swc_westernarm | render pdf | OK 
+14:37:31  swc_westernarm | render html | OK 
+14:37:31  swc_westernarm | move | OK 
+14:37:56  swc_westernarm_npz05 | render pdf | OK 
+14:38:18  swc_westernarm_npz05 | render html | OK 
+14:38:18  swc_westernarm_npz05 | move | OK 
+14:38:18  Finished 

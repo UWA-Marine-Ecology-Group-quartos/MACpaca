@@ -1,5 +1,5 @@
 ---
-title: "Appendix C2 - South-west Corner Marine Park (western arm) Data Analysis Report"
+title: "Appendix C2 - South-west Corner Marine Park (Western arm) Data Analysis Report"
 subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 filters:
@@ -129,7 +129,7 @@ curve_caption <- function(yr) {
 # Data Analysis
 
 Statistical methods and model selection results underpinning the natural values
-reported in Appendix A.
+reported in Appendix A2.
 
 {{< pagebreak >}}
 
@@ -155,7 +155,7 @@ knitr::include_graphics(fig("habitat-importance.png"))
 ```
 {{< pagebreak >}}
 
-## 2020
+### 2020
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -165,7 +165,7 @@ knitr::include_graphics(fig("habitat-response-curves_2020.png"))
 ```
 {{< pagebreak >}}
 
-## 2021
+### 2021
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -175,7 +175,7 @@ knitr::include_graphics(fig("habitat-response-curves_2021.png"))
 ```
 {{< pagebreak >}}
 
-## 2024
+### 2024
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -185,7 +185,7 @@ knitr::include_graphics(fig("habitat-response-curves_2024.png"))
 ```
 {{< pagebreak >}}
 
-## 2025
+### 2025
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"

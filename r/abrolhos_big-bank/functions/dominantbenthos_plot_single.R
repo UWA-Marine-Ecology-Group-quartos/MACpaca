@@ -44,7 +44,15 @@ dominantbenthos_plot_single <- function(pred_plot, prediction_limits, habitat_lo
         name     = legend_names[[hab]],
         na.value = "transparent",
         breaks   = c(0, 0.5, 1),
-        labels   = c("0", "0.5", "1")
+        labels   = c("0", "0.5", "1"),
+        guide    = guide_colorbar(
+          direction      = "horizontal",
+          title.position = "top",
+          title.hjust    = 0.5,
+          label.hjust    = 0.5,
+          barwidth       = unit(1.6, "cm"),
+          barheight      = unit(0.3, "cm")
+        )
       )
   }
 
@@ -78,6 +86,8 @@ dominantbenthos_plot_single <- function(pred_plot, prediction_limits, habitat_lo
 
       values = with(marine_parks_amp, setNames(colour, zone))
     ) +
+    scale_x_continuous(breaks = c(113.1, 113.2)) +
+    scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)) +
     coord_sf(
       xlim   = c(prediction_limits[1], prediction_limits[2]),
       ylim   = c(prediction_limits[3], prediction_limits[4]),

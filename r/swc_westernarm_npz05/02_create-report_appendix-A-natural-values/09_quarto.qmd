@@ -138,7 +138,8 @@ sampling_summary %>%
   cols_align(align = "center",
              columns = c(method, n_samples, habitat_count, fish_count,
                          fish_length)) %>%
-  opt_row_striping() %>%
+  tab_style(style = cell_fill(color = "grey90"), # Grey every second row
+            locations = cells_body(rows = which(seq_len(nrow(sampling_summary)) %% 2 == 0))) %>%
   tab_style(style = cell_text(weight = "bold"),
             locations = list(cells_column_labels(),
                              cells_column_spanners(spanners = everything()))) %>%
@@ -157,8 +158,8 @@ sampling_summary %>%
 ### Observations
 
 ```{r}
-#| fig-width: 9
-#| fig-height: 4
+#| fig-width: 6.5
+#| fig-height: 3.6
 #| fig-cap: "Habitat classes observed in spatially balanced stereo-BRUV and drop-camera imagery visualised as spatial pie charts. Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
 img <- png::readPNG(here("plots", park, "habitat",
                          paste0(name, "_scatterpie_2020-2021-2024-2025.png")))
@@ -184,11 +185,12 @@ p_cat
 
 ```{r}
 #| fig-width: 6.5
-#| fig-height: 7
+#| fig-height: 5.85
 #| fig-cap: "Predicted habitat distribution probability and uncertainty by year from stereo-BRUV groundtruthing. Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
-p_dom <- readRDS(here("plots", park, "habitat",
-                      paste0(name, "_predicted-dominant-habitat_2020-2021-2024-2025.rds")))
-p_dom
+img_path <- here("plots", park, "habitat",
+                 paste0(name, "_predicted-dominant-habitat_2020-2021-2024-2025.png"))
+img <- png::readPNG(img_path)
+grid::grid.raster(img)
 ```
 
 {{< pagebreak >}}
@@ -196,8 +198,8 @@ p_dom
 ### Funcional reef distribution and probability
 
 ```{r}
-#| fig-width: 8
-#| fig-height: 9
+#| fig-width: 6.5
+#| fig-height: 5.2
 #| fig-cap: "Predicted reef distribution probability and uncertainty from stereo-BRUV groundtruthing. Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
 img_path <- here("plots", park, "habitat",
                  paste0(name, "_predicted-reef-and-se_2020-2021-2024-2025.png"))

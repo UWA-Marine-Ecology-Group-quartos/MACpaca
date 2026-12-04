@@ -215,10 +215,10 @@ metric_lookup <- c(
 
 # Y axis labels - show these are model predictions
 y_lookup <- c(
-  "richness"  = "Predicted species richness (per BRUV)",
-  "cti"       = "Predicted Community Thermal Index (\u00B0C)",
-  "b20"       = "Predicted large reef fish index* (biomass g per BRUV)",
-  "abundance" = "Predicted total abundance (per BRUV)"
+  "richness"  = "Predicted\nspecies richness (per BRUV)",
+  "cti"       = "Predicted\nCommunity Thermal Index (\u00B0C)",
+  "b20"       = "Predicted\nlarge reef fish index* (biomass g per BRUV)",
+  "abundance" = "Predicted\ntotal abundance (per BRUV)"
 )
 
 for (metric_code in names(metric_lookup)) {

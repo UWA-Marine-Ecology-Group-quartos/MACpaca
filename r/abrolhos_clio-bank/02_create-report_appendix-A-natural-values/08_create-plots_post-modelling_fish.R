@@ -308,7 +308,7 @@ for (metric_code in names(metric_lookup)) {
     data = park_dat.control,
     metric = metric_code,
     amp_abbrv = "ABRMP",   # TODO confirm park abbreviation
-    metric_label = metric_lookup[[metric_code]]
+    metric_label = paste0("Predicted\n", metric_lookup[[metric_code]])
   )
 
   if (!is.null(p_metric)) {

@@ -88,6 +88,7 @@ library(gt)
 
 source("02_load-model-selection.R")
 source("Gt_model_tables.R")
+source("Gt_stats_tables.R")
 
 habitat_table <- get_habitat_report_table()
 fish_table    <- get_fish_report_table()
@@ -136,6 +137,13 @@ fish_curve_caption <- function(yr) {
          "represent upper and lower standard error bounds around each prediction, ",
          "and points represent the observed data for that year.")
 }
+
+# Significance tables (end of appendix) - see Gt_stats_tables.R.
+fish_models       <- load_final_models_fish()
+fish_dat          <- load_model_data_fish()
+fish_subset       <- function(resp) fish_dat %>% dplyr::filter(.data$response == resp)
+pvalue_table      <- build_fish_term_pvalue_table(fish_models, fish_response_order)
+status_year_table <- build_status_by_year_table(fish_models, fish_subset, fish_response_order)
 ```
 
 # Data Analysis
@@ -276,4 +284,20 @@ knitr::include_graphics(fig("fish-response-curves_2024.png"))
 ```{=latex}
 \setcounter{figure}{\value{parentfig}}
 \renewcommand{\thefigure}{C2.\arabic{figure}}
+```
+
+{{< pagebreak >}}
+
+## Significance of year and zone status
+
+```{r}
+#| label: tbl-c1-3
+#| tbl-cap: 'Significance of the year and zone status terms in each demersal fish GAMM. Estimate, standard error (SE), test statistic and p-value are taken from the parametric coefficient table of each model summary, one row per factor-level contrast (e.g. a survey year against the reference year, or No-Take against Fished).'
+build_fish_term_pvalue_report(pvalue_table)
+```
+
+```{r}
+#| label: tbl-c1-4
+#| tbl-cap: 'Zone status test for each demersal fish metric, laid out by survey year. Zone status (No-Take vs Fished) is fitted as a single term across all years (no year by status interaction), so the status estimate, SE and p-value are the same in every row for a given metric; predicted values and their SE are shown per year, with other model covariates held at their mean.'
+build_status_by_year_report(status_year_table)
 ```

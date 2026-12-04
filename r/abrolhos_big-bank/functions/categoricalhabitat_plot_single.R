@@ -67,6 +67,8 @@ categoricalhabitat_plot_single <- function(pred_plot, prediction_limits, habitat
     scale_colour_manual(values = with(wasanc, setNames(colour, zone))) +
     new_scale_color() +
     geom_sf(data = cwatr, colour = "red", linewidth = 0.9) +
+    scale_x_continuous(breaks = c(113.1, 113.2)) +
+    scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)) +
     coord_sf(
       xlim = c(prediction_limits[1], prediction_limits[2]),
       ylim = c(prediction_limits[3], prediction_limits[4]),
@@ -75,8 +77,6 @@ categoricalhabitat_plot_single <- function(pred_plot, prediction_limits, habitat
     theme_minimal() +
     theme(
       panel.background  = element_rect(fill = "white", colour = NA),
-      panel.grid.major  = element_blank(),
-      panel.grid.minor  = element_blank(),
       legend.position   = "bottom",
       legend.direction  = "horizontal",
       legend.box        = "horizontal",

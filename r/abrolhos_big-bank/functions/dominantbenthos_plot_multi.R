@@ -138,8 +138,8 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
         title.theme  = element_text(size = 9, face = "bold")
       )),
       # Axis labels every 0.4 degrees
-      scale_x_continuous(breaks = scales::breaks_width(0.4)),
-      scale_y_continuous(breaks = scales::breaks_width(0.4)),
+      scale_x_continuous(breaks = c(113.1, 113.2)),
+      scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)),
       coord_sf(
         xlim   = c(prediction_limits[1], prediction_limits[2]),
         ylim   = c(prediction_limits[3], prediction_limits[4]),
@@ -186,8 +186,14 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
           na.value = "transparent",
           breaks   = c(0, 0.5, 1),
           labels   = c("0", "0.5", "1"),
-          guide    = guide_colorbar(title.hjust = 0, title.vjust = 0.5, label.hjust = 0)
-
+          guide    = guide_colorbar(
+            direction      = "horizontal",
+            title.position = "top",
+            title.hjust    = 0.5,
+            label.hjust    = 0.5,
+            barwidth       = unit(1.6, "cm"),
+            barheight      = unit(0.3, "cm")
+          )
         )
     }
 

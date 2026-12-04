@@ -227,7 +227,7 @@ for (metric_code in names(metric_lookup)) {
     metric = metric_code,
     amp_abbrv = "GMP", # TODO park abbreviations
     state_abbrv = "NCMP",
-    metric_label = metric_lookup[[metric_code]]
+    metric_label = paste0("Predicted\n", metric_lookup[[metric_code]])
   )
 
   if (!is.null(p_metric)) {

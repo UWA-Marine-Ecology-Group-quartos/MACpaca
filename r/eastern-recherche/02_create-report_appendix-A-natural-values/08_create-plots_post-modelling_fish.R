@@ -301,7 +301,7 @@ for (metric_code in names(metric_lookup)) {
     survey_years = c(2022, 2025),
     x_start = 2016,
     zoning_year = 2018,
-    metric_label = metric_lookup[[metric_code]]
+    metric_label = paste0("Predicted\n", metric_lookup[[metric_code]])
   )
 
   if (!is.null(p_metric)) {

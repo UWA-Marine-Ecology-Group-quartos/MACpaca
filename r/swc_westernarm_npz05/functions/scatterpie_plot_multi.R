@@ -51,8 +51,8 @@ scatterpie_plot_multi <- function(benthos, years, site_limits = NULL,
     labs(x = "Longitude", y = "Latitude", fill = "Habitat") +
     hab_fills +
     facet_wrap(~year, nrow = 2, ncol = 2) +
-    scale_x_continuous(breaks = scales::breaks_width(0.2)) +
-    scale_y_continuous(breaks = scales::breaks_width(0.2)) +
+    scale_x_continuous(breaks = c(114.6, 114.9)) +
+    scale_y_continuous(breaks = round(site_limits[3] + c(0.2, 0.5, 0.8) * (site_limits[4] - site_limits[3]), 2)) +
     coord_sf(
       xlim = c(site_limits[1], site_limits[2]),
       ylim = c(site_limits[3], site_limits[4]),

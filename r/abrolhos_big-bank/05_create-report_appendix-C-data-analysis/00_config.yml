@@ -1,0 +1,8 @@
+name:            "Big-bank"
+park:            "abrolhos_big-bank"
+years:           ["2021"]   # EVERY survey year, must match Appendix A config
+combine_benthos: FALSE      # must match the Appendix A config
+
+# Appendix C output name. Must match the `output-file:` in 04_quarto.qmd,
+# minus the extension.
+report_name:     "Abrolhos Marine Park-Big Bank-Appendix C-Data analysis"
