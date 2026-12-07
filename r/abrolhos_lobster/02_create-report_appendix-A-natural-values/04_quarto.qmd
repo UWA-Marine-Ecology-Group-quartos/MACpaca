@@ -97,6 +97,15 @@ readRDS(lob("_bubble-plot.rds"))
 
 {{< pagebreak >}}
 
+```{r}
+#| fig-width: 10
+#| fig-height: 6
+#| fig-cap: !expr 'paste0("Spatial distribution of western rock lobster greater than size of maturity (≥", config$maturity_mm, " mm carapace length) per pot, shown separately for each survey year. Symbol size is scaled to the number of lobster caught and crosses mark pots that caught none. Commonwealth marine park zones and 10 m depth contours are shown.")'
+readRDS(lob("_bubble-plot_mature.rds"))
+```
+
+{{< pagebreak >}}
+
 ## Size structure
 
 ```{r}
@@ -104,6 +113,42 @@ readRDS(lob("_bubble-plot.rds"))
 #| fig-height: 6
 #| fig-cap: !expr 'paste0("Carapace length frequency distribution of western rock lobster by zone status (columns) and survey year (rows). Bars are counts of lobster in 5 mm length bins. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
 readRDS(lob("_size-histogram.rds"))
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 9
+#| fig-cap: !expr 'paste0("Carapace length frequency distribution of western rock lobster by zone status (columns), survey year and sex (rows). Lighter bars are males. Lobster without a recorded sex are excluded. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
+readRDS(lob("_size-histogram_sex.rds"))
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: !expr 'paste0("Standardised carapace length distribution of western rock lobster by zone status (columns) and survey year (rows). Each panel sums to 100% and n is the number of lobster measured. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
+readRDS(lob("_size-histogram_percent.rds"))
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 9
+#| fig-cap: !expr 'paste0("Standardised carapace length distribution of western rock lobster by zone status (columns), survey year and sex (rows). Each panel sums to 100% and n is the number of lobster measured. Lighter bars are males. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
+readRDS(lob("_size-histogram_sex-percent.rds"))
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: !expr 'paste0("Standardised carapace length distribution of male western rock lobster by survey year (columns) and zone status (rows). Each panel sums to 100% and n is the number of males measured. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
+readRDS(lob("_size-histogram_male-percent.rds"))
 ```
 
 {{< pagebreak >}}
@@ -147,3 +192,6 @@ readRDS(lob("_metric-plot_mature-by-sex.rds"))
 #| fig-cap: !expr 'paste0("Western rock lobster 30% greater than size of maturity (≥", config$large_mm, " mm carapace length) by sex: mean number of lobster per pot (± SE) by zone status and survey year. Lobster without a recorded sex are excluded. Pots that caught no lobster are included as zeros.")'
 readRDS(lob("_metric-plot_large-by-sex.rds"))
 ```
+
+
+

@@ -267,6 +267,6 @@ build_status_by_year_report(status_year_table)
 
 ```{r}
 #| label: tbl-c3-3
-#| tbl-cap: 'Effect of establishing the Geographe Marine Park zoning on each demersal fish metric, tested as a year by zone status interaction (2014, before zoning, vs 2024, after). Negative $\Delta$AICc supports the interaction. Only 15 No-Take deployments were sampled in 2014, so power is limited.'
+#| tbl-cap: 'Effect of establishing the Geographe Marine Park zoning on each demersal fish metric, tested as a year (2014, before zoning, vs 2024, after) by zone interaction. Only 15 No-Take deployments were sampled in 2014, so confidence is limited.'
 build_interaction_report(interaction_table)
 ```
