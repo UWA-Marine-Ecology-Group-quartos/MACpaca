@@ -1,6 +1,6 @@
 ---
 title: "Appendix C - Abrolhos Marine Park Western Rock Lobster Data Analysis Report"
-subtitle: "North-west Marine Parks Network"
+subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 filters:
   - appendix-c-numbering.lua
@@ -79,13 +79,39 @@ post-render: 03_move-pdf.R
 library(here)
 library(knitr)
 library(dplyr)
+library(gt)
 
 # Quarto sets the working directory to this folder
 config <- yaml::read_yaml("00_config.yml")
 park <- config$park
 name <- config$name
 
+# Cairo so the ≥ symbol prints in PDF plots
+knitr::opts_chunk$set(dev = if (knitr::is_latex_output()) "cairo_pdf" else "png")
+
 out <- function(f) here("output", "model-output", park, paste0(name, f))
+
+# Grey every second row
+grey_table <- function(tab, widths) {
+  # LaTeX font has no ≥, so ≥75 becomes 75+
+  tab <- dplyr::mutate(tab, dplyr::across(dplyr::where(is.character),
+                                          ~ gsub("≥([0-9]+)", "\\1+", .x)))
+  tab %>%
+    gt() %>%
+    tab_style(style = cell_fill(color = "grey90"),
+              locations = cells_body(rows = which(seq_len(nrow(tab)) %% 2 == 0))) %>%
+    tab_style(style = cell_text(weight = "bold"),
+              locations = cells_column_labels()) %>%
+    # Column widths (%) so the table fills the page
+    cols_width(.list = purrr::map2(names(tab), widths,
+                                   ~ as.formula(paste0("`", .x, "` ~ pct(", .y, ")")))) %>%
+    tab_options(table.font.size           = px(11),
+                data_row.padding          = px(4),
+                latex.use_longtable       = TRUE,
+                column_labels.border.top.style = "none",
+                table.border.top.style    = "none",
+                table_body.hlines.style   = "none")
+}
 
 fmt_p <- function(p) if_else(p < 0.001, "<0.001", formatC(p, format = "f", digits = 3))
 ```
@@ -115,7 +141,7 @@ read.csv(out("_interaction-tests.csv")) %>%
   transmute(Metric = response, Pots = n_pots,
             `Chi squared` = round(chisq, 2), df = df,
             p = fmt_p(p)) %>%
-  kable()
+  grey_table(c(32, 14, 22, 14, 18))
 ```
 
 ## Status within each year
@@ -126,7 +152,7 @@ read.csv(out("_status-tests.csv")) %>%
   transmute(Metric = response, Year = year,
             Ratio = round(ratio, 2), SE = round(SE, 2),
             z = round(z.ratio, 2), p = fmt_p(p.value)) %>%
-  kable()
+  grey_table(c(30, 14, 14, 14, 14, 14))
 ```
 
 {{< pagebreak >}}
@@ -134,19 +160,12 @@ read.csv(out("_status-tests.csv")) %>%
 ## Predicted values
 
 ```{r}
-#| fig-width: 7
-#| fig-height: 7
-#| fig-cap: "Predicted western rock lobster per pot (± SE) by zone status and survey year for each metric, from the negative binomial generalised linear mixed models, with depth held at its mean. Note each panel has its own y axis scale."
-readRDS(here("plots", park, paste0(name, "_predicted-metric-plot.rds")))
-```
-
-```{r}
 #| tbl-cap: "Predicted western rock lobster per pot by metric, zone status and survey year, with standard errors and asymptotic 95% confidence limits. Depth is held at its mean."
 read.csv(out("_predictions.csv")) %>%
   transmute(Metric = response, Status = status, Year = year,
             `Per pot` = round(mean, 2), SE = round(se, 2),
             `Lower CL` = round(asymp.LCL, 2), `Upper CL` = round(asymp.UCL, 2)) %>%
-  kable()
+  grey_table(c(26, 12, 10, 13, 13, 13, 13))
 ```
 
 {{< pagebreak >}}
@@ -159,5 +178,5 @@ read.csv(out("_coefficients.csv")) %>%
   transmute(Metric = response, Term = term,
             Estimate = round(estimate, 3), SE = round(se, 3),
             z = round(z, 2), p = fmt_p(p)) %>%
-  kable()
+  grey_table(c(24, 26, 14, 12, 12, 12))
 ```

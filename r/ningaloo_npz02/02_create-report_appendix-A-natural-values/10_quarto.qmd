@@ -148,8 +148,7 @@ sampling_summary %>%
   tab_style(style = cell_text(weight = "bold"),
             locations = list(cells_column_labels(),
                              cells_column_spanners(spanners = everything()))) %>%
-  tab_options(table.width               = pct(100),
-              table.font.size           = px(11),
+  tab_options(table.font.size           = px(11),
               data_row.padding          = px(4),
               latex.use_longtable       = TRUE,
               column_labels.border.top.style = "none",
@@ -503,8 +502,7 @@ threatened_species %>%
             locations = cells_body(rows = which(seq_len(nrow(threatened_species)) %% 2 == 0))) %>%
   tab_style(style = cell_text(weight = "bold"),
             locations = cells_column_labels()) %>%
-  tab_options(table.width               = pct(100),
-              table.font.size           = px(11),
+  tab_options(table.font.size           = px(11),
               data_row.padding          = px(6),
               latex.use_longtable       = TRUE,
               column_labels.border.top.style = "none",

@@ -1,6 +1,6 @@
 ---
-title: "Appendix A - Abrolhos Marine Park Western Rock Lobster Natural Values Report"
-subtitle: "North-west Marine Parks Network"
+title: "Appendix A - Abrolhos Marine Park Western Rock Lobster Report"
+subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 filters:
   - figure-numbering.lua
@@ -67,6 +67,9 @@ park <- config$park
 name <- config$name
 
 # Helper path
+# Cairo so the ≥ symbol prints in PDF plots
+knitr::opts_chunk$set(dev = if (knitr::is_latex_output()) "cairo_pdf" else "png")
+
 lob <- function(f) here("plots", park, paste0(name, f))
 ```
 
@@ -78,10 +81,50 @@ Understanding of natural values
 
 ## Sampling summary
 
+```{=latex}
+\setlength{\extrarowheight}{4pt}
+```
+
 ```{r}
-#| tbl-cap: "Summary of western rock lobster pot sampling on Yamatji Shallow Bank, showing the number of pots deployed, the number of pots that fished successfully and were counted, and the number of lobster measured in each year and zone status. No-Take = National Park Zone, Fished = Special Purpose Zone."
-readRDS(here("data", park, "tidy", paste0(name, "_sampling-summary.rds"))) %>%
-  kable(col.names = c("Year", "Status", "Pots deployed", "Pots counted", "Lobster measured"))
+#| tbl-cap: "Summary of monitoring campaigns in the study area, showing the survey dates, sampling method, management zones sampled, and the number of samples with each data type. NPZ = National Park Zone, SPZ = Special Purpose Zone."
+library(gt)
+
+# LaTeX will not break a line at an underscore, so swap them for spaces
+sampling_summary <- readRDS(here("data", park, "tidy",
+                                 paste0(name, "_sampling-summary.rds"))) %>%
+  mutate(campaignid = gsub("_", " ", campaignid))
+
+sampling_summary %>%
+  gt() %>%
+  cols_label(dates          = "Date",
+             campaignid     = "Campaign name",
+             method         = "Method",
+             areas          = "Areas",
+             n_samples      = "Samples",
+             lobster_count  = "Count",
+             lobster_length = "Length") %>%
+  sub_zero(zero_text = "-") %>%
+  cols_width(dates          ~ pct(16),
+             campaignid     ~ pct(26),
+             method         ~ pct(10),
+             areas          ~ pct(14),
+             n_samples      ~ pct(12),
+             lobster_count  ~ pct(11),
+             lobster_length ~ pct(11)) %>%
+  cols_align(align = "left",
+             columns = c(dates, campaignid, areas)) %>%
+  cols_align(align = "center",
+             columns = c(method, n_samples, lobster_count, lobster_length)) %>%
+  tab_style(style = cell_fill(color = "grey90"), # Grey every second row
+            locations = cells_body(rows = which(seq_len(nrow(sampling_summary)) %% 2 == 1))) %>%
+  tab_style(style = cell_text(weight = "bold"),
+            locations = cells_column_labels()) %>%
+  tab_options(table.font.size           = px(11),
+              data_row.padding          = px(4),
+              latex.use_longtable       = TRUE,
+              column_labels.border.top.style = "none",
+              table.border.top.style    = "none",
+              table_body.hlines.style   = "none")
 ```
 
 {{< pagebreak >}}
@@ -100,7 +143,7 @@ readRDS(lob("_bubble-plot.rds"))
 ```{r}
 #| fig-width: 10
 #| fig-height: 6
-#| fig-cap: !expr 'paste0("Spatial distribution of western rock lobster greater than size of maturity (≥", config$maturity_mm, " mm carapace length) per pot, shown separately for each survey year. Symbol size is scaled to the number of lobster caught and crosses mark pots that caught none. Commonwealth marine park zones and 10 m depth contours are shown.")'
+#| fig-cap: !expr 'paste0("Spatial distribution of western rock lobster greater than size of maturity ($\\geq$", config$maturity_mm, " mm carapace length) per pot, shown separately for each survey year. Symbol size is scaled to the number of lobster caught and crosses mark pots that caught none. Commonwealth marine park zones and 10 m depth contours are shown.")'
 readRDS(lob("_bubble-plot_mature.rds"))
 ```
 
@@ -115,43 +158,6 @@ readRDS(lob("_bubble-plot_mature.rds"))
 readRDS(lob("_size-histogram.rds"))
 ```
 
-{{< pagebreak >}}
-
-```{r}
-#| fig-width: 8
-#| fig-height: 9
-#| fig-cap: !expr 'paste0("Carapace length frequency distribution of western rock lobster by zone status (columns), survey year and sex (rows). Lighter bars are males. Lobster without a recorded sex are excluded. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
-readRDS(lob("_size-histogram_sex.rds"))
-```
-
-{{< pagebreak >}}
-
-```{r}
-#| fig-width: 8
-#| fig-height: 6
-#| fig-cap: !expr 'paste0("Standardised carapace length distribution of western rock lobster by zone status (columns) and survey year (rows). Each panel sums to 100% and n is the number of lobster measured. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
-readRDS(lob("_size-histogram_percent.rds"))
-```
-
-{{< pagebreak >}}
-
-```{r}
-#| fig-width: 8
-#| fig-height: 9
-#| fig-cap: !expr 'paste0("Standardised carapace length distribution of western rock lobster by zone status (columns), survey year and sex (rows). Each panel sums to 100% and n is the number of lobster measured. Lighter bars are males. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
-readRDS(lob("_size-histogram_sex-percent.rds"))
-```
-
-{{< pagebreak >}}
-
-```{r}
-#| fig-width: 8
-#| fig-height: 6
-#| fig-cap: !expr 'paste0("Standardised carapace length distribution of male western rock lobster by survey year (columns) and zone status (rows). Each panel sums to 100% and n is the number of males measured. The dashed red line shows the ", config$maturity_mm, " mm carapace length size of maturity.")'
-readRDS(lob("_size-histogram_male-percent.rds"))
-```
-
-{{< pagebreak >}}
 
 ## Abundance by status and year
 
@@ -160,7 +166,7 @@ readRDS(lob("_size-histogram_male-percent.rds"))
 ```{r}
 #| fig-width: 4
 #| fig-height: 3
-#| fig-cap: "All western rock lobster: mean number of lobster per pot (± SE) by zone status and survey year. Pots that caught no lobster are included as zeros."
+#| fig-cap: "All western rock lobster: predicted number of lobster per pot (± SE) by zone status and survey year, from the negative binomial models in Appendix C with depth held at its mean."
 readRDS(lob("_metric-plot_all.rds"))
 ```
 
@@ -169,7 +175,7 @@ readRDS(lob("_metric-plot_all.rds"))
 ```{r}
 #| fig-width: 4
 #| fig-height: 3
-#| fig-cap: !expr 'paste0("Sub-size of maturity western rock lobster (<", config$maturity_mm, " mm carapace length): mean number of lobster per pot (± SE) by zone status and survey year. Pots that caught no lobster are included as zeros.")'
+#| fig-cap: !expr 'paste0("Sub-size of maturity western rock lobster (<", config$maturity_mm, " mm carapace length): predicted number of lobster per pot (± SE) by zone status and survey year, from the negative binomial models in Appendix C with depth held at its mean.")'
 readRDS(lob("_metric-plot_sub-maturity.rds"))
 ```
 
@@ -180,7 +186,7 @@ readRDS(lob("_metric-plot_sub-maturity.rds"))
 ```{r}
 #| fig-width: 7
 #| fig-height: 3
-#| fig-cap: !expr 'paste0("Western rock lobster greater than size of maturity (≥", config$maturity_mm, " mm carapace length) by sex: mean number of lobster per pot (± SE) by zone status and survey year. Lobster without a recorded sex are excluded. Pots that caught no lobster are included as zeros.")'
+#| fig-cap: !expr 'paste0("Western rock lobster greater than size of maturity ($\\geq$", config$maturity_mm, " mm carapace length) by sex: predicted number of lobster per pot (± SE) by zone status and survey year, from the negative binomial models in Appendix C with depth held at its mean.")'
 readRDS(lob("_metric-plot_mature-by-sex.rds"))
 ```
 
@@ -189,7 +195,7 @@ readRDS(lob("_metric-plot_mature-by-sex.rds"))
 ```{r}
 #| fig-width: 7
 #| fig-height: 3
-#| fig-cap: !expr 'paste0("Western rock lobster 30% greater than size of maturity (≥", config$large_mm, " mm carapace length) by sex: mean number of lobster per pot (± SE) by zone status and survey year. Lobster without a recorded sex are excluded. Pots that caught no lobster are included as zeros.")'
+#| fig-cap: !expr 'paste0("Western rock lobster 30% greater than size of maturity ($\\geq$", config$large_mm, " mm carapace length) by sex: predicted number of lobster per pot (± SE) by zone status and survey year, from the negative binomial models in Appendix C with depth held at its mean.")'
 readRDS(lob("_metric-plot_large-by-sex.rds"))
 ```
 

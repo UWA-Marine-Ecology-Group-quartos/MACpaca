@@ -117,11 +117,11 @@ p_hist
 saveRDS(p_hist, paste0(plot_dir, "/", name, "_size-histogram.rds"))
 
 # Metric plots by status and year ----
-metric_summary <- metrics %>%
-  dplyr::group_by(response, year, status) %>%
-  dplyr::summarise(mean = mean(count),
-                   se   = sd(count) / sqrt(n()),
-                   .groups = "drop")
+# Model predictions - run 01_model-data.R in Appendix C first
+metric_summary <- read.csv(paste0("output/model-output/", park, "/", name, "_predictions.csv"),
+                           encoding = "UTF-8") %>%
+  dplyr::mutate(response = names(metric_labels)[match(response, metric_labels)],
+                status   = factor(status, levels = names(status_colours)))
 
 metric_plot <- function(responses) {
   dat <- metric_summary %>%
@@ -140,7 +140,7 @@ metric_plot <- function(responses) {
     scale_colour_manual(values = status_colours, guide = "none") +
     coord_cartesian(ylim = c(0, NA)) +
     facet_wrap(~response, nrow = 1) +
-    labs(x = "Year", y = "Lobster per pot (mean ± SE)") +
+    labs(x = "Year", y = "Predicted lobster per pot (mean ± SE)") +
     theme_classic() +
     theme(strip.background = element_blank(),
           strip.text       = element_text(face = "bold"))
@@ -192,112 +192,3 @@ p_bubble_mature <- ggplot() +
 p_bubble_mature
 
 saveRDS(p_bubble_mature, paste0(plot_dir, "/", name, "_bubble-plot_mature.rds"))
-
-# Size histogram by sex ----
-lobsters_sex <- dplyr::filter(lobsters, !sex %in% "Unknown")
-
-# Lighter bars are males
-sex_colours <- c("No-Take.Female" = status_colours[["No-Take"]],
-                 "Fished.Female"  = status_colours[["Fished"]],
-                 "No-Take.Male"   = colorspace::lighten(status_colours[["No-Take"]], 0.5),
-                 "Fished.Male"    = colorspace::lighten(status_colours[["Fished"]], 0.5))
-
-p_hist_sex <- ggplot(lobsters_sex, aes(x = length_mm, fill = interaction(status, sex))) +
-  geom_histogram(binwidth = 5, boundary = 0, colour = "black", linewidth = 0.2) +
-  geom_vline(xintercept = maturity_mm, colour = "red", linetype = "dashed") +
-  scale_fill_manual(values = sex_colours) +
-  facet_grid(year + sex ~ status) +
-  labs(x = "Carapace length (mm)", y = "Number of lobster") +
-  theme_classic() +
-  theme(legend.position  = "none",
-        strip.background = element_blank(),
-        strip.text       = element_text(face = "bold"))
-p_hist_sex
-
-saveRDS(p_hist_sex, paste0(plot_dir, "/", name, "_size-histogram_sex.rds"))
-
-# Standardised size histograms ----
-# Each panel sums to 100%
-bin_percent <- function(data, ...) {
-  data %>%
-    dplyr::mutate(bin = floor(length_mm / 5) * 5 + 2.5) %>%
-    dplyr::count(..., bin, name = "count") %>%
-    dplyr::group_by(...) %>%
-    dplyr::mutate(percent = count / sum(count) * 100,
-                  n = sum(count)) %>%
-    dplyr::ungroup()
-}
-
-percent_status <- bin_percent(lobsters, year, status)
-
-p_hist_pc <- ggplot(percent_status, aes(x = bin, y = percent, fill = status)) +
-  geom_col(width = 5, colour = "black", linewidth = 0.2) +
-  geom_vline(xintercept = maturity_mm, colour = "red", linetype = "dashed") +
-  geom_text(data = dplyr::distinct(percent_status, year, status, n),
-            aes(x = Inf, y = Inf, label = paste0("n = ", n)),
-            hjust = 1.1, vjust = 1.5, size = 3, inherit.aes = FALSE) +
-  scale_fill_manual(values = status_colours) +
-  facet_grid(year ~ status) +
-  labs(x = "Carapace length (mm)", y = "Percentage of lobster measured (%)") +
-  theme_classic() +
-  theme(legend.position  = "none",
-        strip.background = element_blank(),
-        strip.text       = element_text(face = "bold"))
-p_hist_pc
-
-saveRDS(p_hist_pc, paste0(plot_dir, "/", name, "_size-histogram_percent.rds"))
-
-percent_sex <- bin_percent(lobsters_sex, year, sex, status)
-
-p_hist_sex_pc <- ggplot(percent_sex, aes(x = bin, y = percent, fill = interaction(status, sex))) +
-  geom_col(width = 5, colour = "black", linewidth = 0.2) +
-  geom_vline(xintercept = maturity_mm, colour = "red", linetype = "dashed") +
-  geom_text(data = dplyr::distinct(percent_sex, year, sex, status, n),
-            aes(x = Inf, y = Inf, label = paste0("n = ", n)),
-            hjust = 1.1, vjust = 1.5, size = 3, inherit.aes = FALSE) +
-  scale_fill_manual(values = sex_colours) +
-  facet_grid(year + sex ~ status) +
-  labs(x = "Carapace length (mm)", y = "Percentage of lobster measured (%)") +
-  theme_classic() +
-  theme(legend.position  = "none",
-        strip.background = element_blank(),
-        strip.text       = element_text(face = "bold"))
-p_hist_sex_pc
-
-saveRDS(p_hist_sex_pc, paste0(plot_dir, "/", name, "_size-histogram_sex-percent.rds"))
-
-# Males only
-percent_male <- bin_percent(dplyr::filter(lobsters_sex, sex %in% "Male"), year, status)
-
-p_hist_male_pc <- ggplot(percent_male, aes(x = bin, y = percent, fill = status)) +
-  geom_col(width = 5, colour = "black", linewidth = 0.2) +
-  geom_vline(xintercept = maturity_mm, colour = "red", linetype = "dashed") +
-  geom_text(data = dplyr::distinct(percent_male, year, status, n),
-            aes(x = Inf, y = Inf, label = paste0("n = ", n)),
-            hjust = 1.1, vjust = 1.5, size = 3, inherit.aes = FALSE) +
-  scale_fill_manual(values = sex_colours[c("No-Take.Male", "Fished.Male")] %>%
-                      setNames(names(status_colours))) +
-  facet_grid(status ~ year) +
-  labs(x = "Carapace length (mm)", y = "Percentage of males measured (%)") +
-  theme_classic() +
-  theme(legend.position  = "none",
-        strip.background = element_blank(),
-        strip.text       = element_text(face = "bold"))
-p_hist_male_pc
-
-saveRDS(p_hist_male_pc, paste0(plot_dir, "/", name, "_size-histogram_male-percent.rds"))
-
-# Box plot of raw counts ----
-p_box <- metrics %>%
-  dplyr::mutate(response = factor(metric_labels[response], levels = metric_labels)) %>%
-  ggplot(aes(x = factor(year), y = count, fill = status)) +
-  geom_boxplot(outlier.size = 0.6, linewidth = 0.3, position = position_dodge(0.8)) +
-  scale_fill_manual(values = status_colours, name = "Status") +
-  facet_wrap(~response, nrow = 2) +
-  labs(x = "Year", y = "Lobster per pot (observed)") +
-  theme_classic() +
-  theme(strip.background = element_blank(),
-        strip.text       = element_text(face = "bold"))
-p_box
-
-saveRDS(p_box, paste0(plot_dir, "/", name, "_boxplot.rds"))
