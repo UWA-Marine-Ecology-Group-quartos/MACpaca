@@ -1,12 +1,14 @@
 ---
-title: "Appendix C - Geographe Marine Park Data Analysis Report"
+title: "Appendix B - Geographe Marine Park Data Analysis Report"
 subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 filters:
   - appendix-c-numbering.lua
+  - path: table-numbering.lua
+    at: post-render
 format:
   pdf:
-    output-file: "Geographe Marine Park-Appendix C-Data analysis.pdf"
+    output-file: "Project 4.21-Geographe-3-Appendix B-q-Data analysis.pdf"
     fig-pos: 'H'
     geometry:
       - top=2cm
@@ -24,15 +26,17 @@ format:
         \floatplacement{table}{H}
         \floatplacement{figure}{H}
         \newcounter{parentfig}
-        \renewcommand{\thefigure}{C.\arabic{figure}}
-        \renewcommand{\thetable}{C.\arabic{table}}
+        \renewcommand{\thefigure}{B.\arabic{figure}}
+        \renewcommand{\thetable}{B.\arabic{table}}
         \captionsetup{format=plain, indention=0pt}
+  docx:
+    output-file: "Project 4.21-Geographe-3-Appendix B-q-Data analysis.docx"
   html:
     date: today
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Geographe Marine Park-Appendix C-Data analysis.html"
+    output-file: "Project 4.21-Geographe-3-Appendix B-q-Data analysis.html"
     fig-dpi: 96
     embed-resources: true
     include-in-header:
@@ -55,7 +59,7 @@ format:
       text: |
         <script>
         // appendix-c-numbering.lua only numbers figures - tables are prefixed
-        // here, flat as C.<n> to match the PDF's \thetable.
+        // here, flat as B.<n> to match the PDF's \thetable.
         (function () {
           var tbl = 0;
           document.querySelectorAll("#quarto-document-content figcaption.quarto-float-tbl").forEach(function (el) {
@@ -65,7 +69,7 @@ format:
             // does not match it - match either form here.
             el.innerHTML = el.innerHTML.replace(
               /^(\s*Table(?:\s|&nbsp;)+)\d+/,
-              "$1C." + tbl
+              "$1B." + tbl
             );
           });
         })();
@@ -174,7 +178,7 @@ interaction_table  <- build_interaction_table(fish_models, interaction_models, f
 # Data Analysis
 
 Statistical methods and model selection results underpinning the natural values
-reported in Appendix A.
+reported in Appendix C.
 
 {{< pagebreak >}}
 
@@ -194,18 +198,6 @@ knitr::include_graphics(fig("habitat-importance.png"))
 ```
 
 {{< pagebreak >}}
-
-```{=latex}
-\setcounter{parentfig}{\numexpr\value{figure}+1\relax}
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{C.\arabic{parentfig}.\arabic{figure}}
-```
-... the per-year figure chunks ...
-```{=latex}
-\setcounter{figure}{\value{parentfig}}
-\renewcommand{\thefigure}{C.\arabic{figure}}
-```
--->
 
 ```{r}
 #| out-width: "75%"

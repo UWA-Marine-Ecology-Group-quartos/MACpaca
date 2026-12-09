@@ -46,6 +46,14 @@ if (file.exists(file.path(source_dir, pdf_name))) {
   message("No PDF found to move at: ", file.path(source_dir, pdf_name))
 }
 
+# --- Move the Word doc ---
+docx_name <- sub("\\.pdf$", ".docx", pdf_name)
+if (file.exists(file.path(source_dir, docx_name))) {
+  if (file.exists(file.path(dest_dir, docx_name))) file_delete(file.path(dest_dir, docx_name))
+  file_move(path = file.path(source_dir, docx_name), new_path = file.path(dest_dir, docx_name))
+  message("Moved Word doc to: ", file.path(dest_dir, docx_name))
+}
+
 # --- Move the HTML ---
 if (file.exists(file.path(source_dir, html_name))) {
   dest_html_path <- file.path(dest_dir, html_name)

@@ -16,8 +16,8 @@ name <- config$name
 park <- config$park
 
 # TODO Change pdf_name/html_name to your quarto output names
-pdf_name <- "Geographe Marine Park-Appendix C-Data analysis.pdf"
-html_name <- "Geographe Marine Park-Appendix C-Data analysis.html"
+pdf_name <- "Project 4.21-Geographe-3-Appendix B-q-Data analysis.pdf"
+html_name <- "Project 4.21-Geographe-3-Appendix B-q-Data analysis.html"
 html_files_dir <- "04_quarto_files" # supporting folder Quarto generates alongside the HTML
 
 # TODO Check the drive letter and the appendix-C folder name match your machine
@@ -43,6 +43,14 @@ if (file.exists(file.path(source_dir, pdf_name))) {
   message("Moved PDF to: ", dest_pdf_path)
 } else {
   message("No PDF found to move at: ", file.path(source_dir, pdf_name))
+}
+
+# --- Move the Word doc ---
+docx_name <- sub("\\.pdf$", ".docx", pdf_name)
+if (file.exists(file.path(source_dir, docx_name))) {
+  if (file.exists(file.path(dest_dir, docx_name))) file_delete(file.path(dest_dir, docx_name))
+  file_move(path = file.path(source_dir, docx_name), new_path = file.path(dest_dir, docx_name))
+  message("Moved Word doc to: ", file.path(dest_dir, docx_name))
 }
 
 # --- Move the HTML ---

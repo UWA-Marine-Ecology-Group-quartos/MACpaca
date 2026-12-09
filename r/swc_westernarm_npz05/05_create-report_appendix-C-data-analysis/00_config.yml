@@ -2,4 +2,4 @@ name:            "swc_westernarm_npz05"
 park:            "swc_westernarm_npz05"
 years:           [2020, 2021, 2024, 2025]
 combine_benthos: FALSE
-report_name:     "South-west Corner Marine Park-Western Arm-Appendix C2-Data analysis"  # TODO
+report_name:     "Project 4.21-South-west Corner-3-Appendix B-q-Data analysis (NPZ05)"  # TODO

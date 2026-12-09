@@ -117,11 +117,7 @@ categoricalhabitat_plot_multi <- function(dat_list, prediction_limits, habitat_l
         override.aes = list(fill = NA, linewidth = 1)
       )
     ) +
-    geom_sf(
-      data      = st_buffer(cwatr_offset, dist = 0.005),
-      colour    = "red",
-      linewidth = 0.5
-    ) +
+    geom_sf(data = cwatr, colour = "firebrick", linewidth = 0.4) +
     scale_x_continuous(breaks = c(114.6, 114.9)) +
     scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 2)) +
     coord_sf(

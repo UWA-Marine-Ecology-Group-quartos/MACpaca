@@ -18,7 +18,7 @@ name <- config$name
 park <- config$park
 
 # TODO Change base_name to your quarto output name (no extension)
-base_name <- "Geographe Marine Park-Appendix B-Pressures"
+base_name <- "Project 4.21-Geographe-2-Appendix D-q-Pressures"
 
 # Make sure Australian marine parks is set to working directory
 src_dir  <- paste0("r/", park, "/03_create-report_appendix-B-pressures")
@@ -47,7 +47,7 @@ move_output <- function(from, to) {
 }
 
 # PDF and HTML
-for (ext in c(".pdf", ".html")) {
+for (ext in c(".pdf", ".docx", ".html")) {
   f <- paste0(base_name, ext)
   move_output(file.path(src_dir, f), file.path(dest_dir, f))
 }
