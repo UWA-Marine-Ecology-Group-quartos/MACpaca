@@ -82,6 +82,29 @@ def park_folders(park: dict) -> list[tuple[str, str]]:
     return out
 
 
+CLIP_RE = re.compile(r"(?P<sample>[A-Za-z0-9]+-[A-Za-z]+-[A-Za-z0-9]+)_(?P<species>.+?)_(?P<depth>\d+(?:[._]\d+)?)m", re.IGNORECASE)
+
+
+def parse_clip_name(name: str) -> dict:
+    """Read sample, species and depth from a Cool Clips file name,
+    e.g. GB-BV-005_C__auratus_36_1m.mp4 -> GB-BV-005, C. auratus, 36.1 m."""
+    m = CLIP_RE.search(Path(name).name)
+    if not m:
+        return {}
+    species = re.sub(r"^([A-Z])_+", r"\1. ", m.group("species")).replace("_", " ")
+    return {"sample": m.group("sample").upper(), "species": species,
+            "depth": m.group("depth").replace("_", ".") + " m"}
+
+
+def clip_output(vid: dict) -> Path:
+    """Where process_clips.py writes the web version of a raw clip (relative to the repo root)."""
+    raw = Path(str(vid["raw"]))
+    info = parse_clip_name(raw.name)
+    stem = (vid.get("sample") or info.get("sample")
+            or re.sub(r"[^A-Za-z0-9_-]+", "-", raw.stem).strip("-"))
+    return Path("images/parks/clips") / f"{stem}.mp4"
+
+
 def make_thumbnail(src: Path, dest: Path, width: int = 900) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as im:
@@ -96,7 +119,22 @@ def render_card(park: dict, cfg: dict) -> str:
     sub = f'<p class="card-sub">{esc(park["subtitle"])}</p>' if park.get("subtitle") else ""
 
     img = park.get("image") or {}
-    if park.get("thumb"):
+    vid = park.get("video") or {}
+    if park.get("video_src"):
+        poster = f' poster="{park["video_poster"]}"' if park.get("video_poster") else ""
+        caption = " · ".join(esc(x) for x in [vid.get("caption"), vid.get("depth"), vid.get("sample")] if x)
+        figcaption = f'<figcaption>{caption}</figcaption>' if caption else ""
+        subject = vid.get("caption") or ""
+        if vid.get("species"):
+            subject = f'{subject} ({vid["species"]})' if subject else vid["species"]
+        label = esc(" ".join(x for x in [f'BRUV clip from {park["name"]}', f'showing {subject}' if subject else "",
+                                         f'(sample {vid["sample"]})' if vid.get("sample") else ""] if x))
+        media = (f'<figure class="card-media card-media--video">'
+                 f'<video class="clip" muted loop playsinline preload="none"{poster} aria-label="{label}">'
+                 f'<source src="{park["video_src"]}" type="video/mp4"></video>'
+                 f'<span class="clip-badge" aria-hidden="true">BRUV</span>'
+                 f'{figcaption}</figure>')
+    elif park.get("thumb"):
         credit_text = f'Photo: {img["credit"]}' if img.get("credit") else "Image: Australian Marine Parks"
         caption = " · ".join(esc(x) for x in [img.get("caption"), credit_text] if x)
         credit = f'<a href="{esc(img["source"])}">{caption}</a>' if img.get("source") else caption
@@ -190,6 +228,30 @@ def main() -> int:
             park["thumb"] = thumb.as_posix()
         elif src:
             print(f"note: photo {img['file']} not found - showing a placeholder for {park['name']}", file=sys.stderr)
+
+    # Highlight clips (optional): the web versions made by site/process_clips.py
+    for park in parks:
+        vid = park.get("video") or {}
+        if not vid.get("raw"):
+            continue
+        info = parse_clip_name(vid["raw"])
+        for key, value in info.items():
+            vid.setdefault(key, value)       # anything set in parks.yml wins over the file name
+        src = ROOT / clip_output(vid)
+        if src.is_file():
+            dest = Path("assets/clips") / src.name
+            (OUT / dest).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, OUT / dest)
+            park["video_src"] = dest.as_posix()
+            poster = src.with_suffix(".jpg")
+            if poster.is_file():
+                shutil.copy2(poster, OUT / dest.with_suffix(".jpg"))
+                park["video_poster"] = dest.with_suffix(".jpg").as_posix()
+            elif park.get("thumb"):
+                park["video_poster"] = park["thumb"]
+        else:
+            print(f"note: no processed clip for {park['name']} ({src.relative_to(ROOT).as_posix()}) - "
+                  "run site/process_clips.py; showing the photo for now", file=sys.stderr)
 
     # Group by network, in the order listed in parks.yml
     if any(p.get("network") == "other" for p in parks):
