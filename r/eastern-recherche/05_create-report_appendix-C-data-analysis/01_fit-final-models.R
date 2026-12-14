@@ -5,27 +5,11 @@
 # Author:  Annika Leunig
 # Date:    August 2026
 ###
-
-# WHY THIS SCRIPT EXISTS ------------------------------------------------------
-# 05_model-data_benthos.R and 06_model-data_fish.R (in
-# r/<park>/02_create-report_appendix-A-natural-values/) fit the final models but
-# never saveRDS() the gam objects - only the predicted rasters and the FSS
-# candidate CSVs make it to disk. Appendix C needs the fitted models themselves
-# for the R2/EDF columns and the response-curve panels, so this script re-fits
-# them from the same tidy data. No FSS loop is re-run, so it takes seconds.
-#
-# IMPORTANT: the model formulas below are COPIED VERBATIM from 05/06. If you
-# change a model there, change it here too, or the appendix will describe a
-# different model to the one the maps were built from. This is the only place
-# in the appendix-C folder where a formula is written out.
 # =============================================================================
+
 
 rm(list = ls())
 
-# Locate this folder. Works in RStudio, in a plain R session, and when Quarto
-# renders (Quarto sets the working directory to the document's own folder).
-# rstudioapi::isAvailable() returns FALSE outside RStudio, whereas
-# getActiveDocumentContext() calls verifyAvailable() and hard-errors.
 if (!exists("appc_dir") || !file.exists(file.path(appc_dir, "00_config.yml"))) {
   appc_dir <- local({
     cands <- getwd()
@@ -64,48 +48,98 @@ dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 # =============================================================================
 # 1. HABITAT - mirrors 05_model-data_benthos.R
 # =============================================================================
+# NOTE the roughness outlier filter is commented out in 05 for this park, so it
+# is commented out here too. If you switch it back on in 05, switch it back on
+# here or the refit will not be the model reported in Appendix A.
 
 metadata_bathy_derivatives <- readRDS(
   here("data", park, "tidy", paste0(name, "_metadata-bathymetry-derivatives.rds"))
 ) %>%
   clean_names()
 
-habi <- readRDS(here("data", park, "tidy", paste0(name, "_benthos-count.RDS"))) %>%
+habi_raw <- readRDS(here("data", park, "tidy", paste0(name, "_benthos-count.RDS"))) %>%
   left_join(metadata_bathy_derivatives) %>%
-  dplyr::filter(!is.na(geoscience_roughness)) %>%
-  dplyr::mutate(year = droplevels(factor(as.character(year)))) %>%
+  dplyr::filter(!is.na(geoscience_roughness))
+
+# `years` in 00_config.yml is the FISH year list - 06_model-data_fish.R expands
+# it with map_dfr() to build the prediction frame, so a benthos-only year in
+# there would produce NA fish rows. Benthos can therefore legitimately cover
+# more years than the config lists (BOSS-only campaigns, for instance).
+#
+# That is harmless for the fit while combine_benthos is TRUE, because no habitat
+# model contains `year` and gam() never drops those rows. It is NOT harmless for
+# the report caption, which would otherwise claim the pooling covers fewer years
+# than it does - so the true set is taken from the data and saved for the qmd.
+benthos_years <- sort(unique(as.character(habi_raw$year)))
+saveRDS(benthos_years, file.path(outdir, paste0(name, "_benthos-years.rds")))
+
+unlisted_years <- setdiff(benthos_years, year_levels)
+if (length(unlisted_years)) {
+  message("Benthos years not in 00_config.yml `years`: ",
+          paste(unlisted_years, collapse = ", "),
+          " (config: ", paste(year_levels, collapse = ", "), ").\n",
+          "  Expected when a campaign contributes benthos but no fish. Pooled ",
+          "into the habitat fit regardless; reported in the figure caption.")
+}
+
+habi <- habi_raw %>%
+  dplyr::mutate(year   = droplevels(factor(as.character(year), levels = year_levels)),
+                status = droplevels(factor(as.character(status)))) %>%
   glimpse()
 
 # ---- FINAL MODELS (verbatim from 05_model-data_benthos.R) -------------------
-# Rock and seagrass are not modelled for this park - no candidate models were
-# returned. They are therefore absent from Table C 1.1 as well.
 
+# Sand - pooled across years
 m_sand <- gam(cbind(sand, total_pts - sand) ~
                 s(geoscience_depth, k = 3, bs = "cr") +
                 s(geoscience_detrended, k = 3, bs = "cr") +
                 s(geoscience_roughness, k = 3, bs = "cr"),
               data = habi, method = "REML", family = binomial("logit"))
 
+# Rock - too rare to model, no candidate models returned
+# m_rock <- gam(cbind(rock, total_pts - rock) ~
+#                 s(geoscience_detrended, k = 5, bs = "cr") +
+#                 s(geoscience_roughness, k = 5, bs = "cr"),
+#               data = habi, method = "REML", family = binomial("logit"))
+# 
+# Macroalgae - pooled across years
 m_macro <- gam(cbind(macroalgae, total_pts - macroalgae) ~
                  s(geoscience_depth, k = 3, bs = "cr") +
                  s(geoscience_detrended, k = 3, bs = "cr") +
                  s(geoscience_roughness, k = 3, bs = "cr"),
                data = habi, method = "REML", family = binomial("logit"))
 
+# Seagrass - not modelled (no candidate models returned)
+# m_seagrass <- gam(cbind(seagrasses, total_pts - seagrasses) ~
+#                     s(geoscience_depth, k = 5, bs = "cr") +
+#                     s(geoscience_detrended, k = 5, bs = "cr"),
+#                   data = habi, method = "REML", family = binomial("logit"))
+# 
+# Inverts - pooled across years, simplest model within 2 delta AICc
 m_inverts <- gam(cbind(sessile_invertebrates, total_pts - sessile_invertebrates) ~
                    s(geoscience_depth, k = 3, bs = "cr") +
                    s(geoscience_detrended, k = 3, bs = "cr") +
                    s(geoscience_roughness, k = 3, bs = "cr"),
                  data = habi, method = "REML", family = binomial("logit"))
 
+# Reef - pooled across years, full model (all covariates important = 1).
 m_reef <- gam(cbind(reef, total_pts - reef) ~
                 s(geoscience_depth, k = 3, bs = "cr") +
                 s(geoscience_detrended, k = 3, bs = "cr") +
                 s(geoscience_roughness, k = 3, bs = "cr"),
               data = habi, method = "REML", family = binomial("logit"))
 
+# Same guard as the bottom of 05 - a stray year term here would never match an
+# FSS candidate row, because the habitat FSS loop had no factor variables.
+if (combine_benthos &&
+    any(vapply(list(m_sand, m_macro, m_inverts, m_reef),
+               function(m) "year" %in% all.vars(formula(m)), logical(1)))) {
+  stop("combine_benthos is TRUE but a final habitat model still contains a year term.")
+}
+
 # Names are the RESPONSE strings used by the FSS loop and the CSVs, not the
-# object names - the loader keys off these.
+# object names - the loader keys off these. Note `seagrasses` is plural, as it
+# is in 03_create-metrics_benthos.R.
 final_models_habitat <- list(
   sand                  = m_sand,
   macroalgae            = m_macro,
@@ -119,36 +153,54 @@ saveRDS(habi,                 file.path(outdir, paste0(name, "_habitat-data.rds"
 # =============================================================================
 # 2. FISH - mirrors 06_model-data_fish.R
 # =============================================================================
+# The roughness filter is commented out in 06 as well - left commented here to
+# match.
 
 tidy_maxn <- readRDS(here("data", park, "tidy", paste0(name, "_tidy-count.rds"))) %>%
-  dplyr::mutate(year = factor(as.character(year), levels = year_levels)) %>%
+  # dplyr::filter(geoscience_roughness < 4) %>%   # matches the outlier filter in 06
+  dplyr::mutate(year   = droplevels(factor(as.character(year), levels = year_levels)),
+                status = droplevels(factor(as.character(status)))) %>%
   glimpse()
 
 tidy_b20 <- readRDS(here("data", park, "tidy", paste0(name, "_tidy-b20.rds"))) %>%
-  dplyr::mutate(year = factor(as.character(year), levels = year_levels)) %>%
+  # dplyr::filter(geoscience_roughness < 4) %>%   # matches the outlier filter in 06
+  dplyr::mutate(year   = droplevels(factor(as.character(year), levels = year_levels)),
+                status = droplevels(factor(as.character(status)))) %>%
   glimpse()
 
 fabund <- bind_rows(tidy_maxn, tidy_b20) %>%
-  dplyr::mutate(year = factor(as.character(year), levels = year_levels)) %>%
+  dplyr::mutate(year   = droplevels(factor(as.character(year), levels = year_levels)),
+                status = droplevels(factor(as.character(status)))) %>%
   glimpse()
 
 stopifnot(!any(is.na(fabund$year)))
+stopifnot(!any(is.na(fabund$status)))
+
+# `reef` is a covariate in two of the four final models, so it has to be
+# present in BOTH tidy syntheses before they are stacked - a missing column in
+# tidy-b20 would silently become NA rows and drop the whole b20 fit.
+stopifnot(all(c("reef") %in% names(tidy_maxn)))
+stopifnot(all(c("reef") %in% names(tidy_b20)))
 
 # ---- FINAL MODELS (verbatim from 06_model-data_fish.R) ----------------------
 
+# Total abundance
 m_abundance <- gam(count ~ s(geoscience_roughness, k = 3, bs = "cr") +
                      s(reef, k = 3, bs = "cr"),
                    data = fabund %>% dplyr::filter(response %in% "total_abundance"),
                    family = tw())
 
+# Species richness
 m_richness <- gam(count ~ s(reef, k = 3, bs = "cr"),
                   data = fabund %>% dplyr::filter(response %in% "species_richness"),
                   family = tw())
 
+# CTI
 m_cti <- gam(count ~ s(geoscience_depth, k = 3, bs = "cr"),
              data = fabund %>% dplyr::filter(response %in% "cti"),
              family = tw())
 
+# B20
 m_b20 <- gam(count ~ s(geoscience_detrended, k = 3, bs = "cr") +
                s(reef, k = 3, bs = "cr"),
              data = fabund %>% dplyr::filter(response %in% "b20"),

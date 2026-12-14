@@ -61,7 +61,7 @@ parks_cropped <- suppressWarnings(
 )
 
 base_map <- list(
-  geom_sf(data = parks_cropped, aes(fill = zone), colour = NA, alpha = 0.35),
+  geom_sf(data = dplyr::arrange(parks_cropped, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.35),
   geom_sf(data = depth_contours, colour = "grey60", linewidth = 0.2),
   scale_fill_manual(values = zone_colours, name = "Zone"),
   coord_sf(xlim = c(map_ext[["xmin"]], map_ext[["xmax"]]),

@@ -21,7 +21,7 @@ location_plot <- function(plot_limits, study_limits, annotation_labels) {
     scale_fill_manual(name = "State Marine Parks", guide = "legend",
                       values = with(marine_parks_state, setNames(colour, zone))) +
     new_scale_fill() +
-    geom_sf(data = marine_parks_amp, aes(fill = zone), colour = NA, alpha = 0.8) +
+    geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
     scale_fill_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
     new_scale_fill() +

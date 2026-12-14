@@ -189,7 +189,7 @@ make_swc_map <- function(xlim, ylim) {
       guide    = "none"
     ) +
     new_scale_fill() +
-    geom_sf(data = marine_parks_swc, aes(fill = zone, colour = zone),
+    geom_sf(data = dplyr::arrange(marine_parks_swc, grepl("National Park", zone)), aes(fill = zone, colour = zone),
             linewidth = 0.3, alpha = 0.2) +
     scale_fill_manual(values = with(marine_parks_swc, setNames(colour, zone)),
                       name = "Zone",
@@ -326,7 +326,7 @@ make_geo_zoom_map_hr <- function(xlim, ylim, annotations = NULL) {
     geom_sf(data = aus_hr, fill = "seashell2", colour = "grey50", linewidth = 0.3) +
     new_scale_fill() +
     new_scale_colour() +
-    geom_sf(data = marine_parks_cwlth_geo, aes(fill = zone, colour = zone),
+    geom_sf(data = dplyr::arrange(marine_parks_cwlth_geo, grepl("National Park", zone)), aes(fill = zone, colour = zone),
             linewidth = 0.7, alpha = 0.3) +
     scale_fill_manual(values = with(marine_parks_cwlth_geo, setNames(colour, zone)),
                       name   = "Australian Marine Parks",
@@ -459,7 +459,7 @@ make_swc_zoom_map_hr <- function(xlim, ylim, annotations = NULL) {
     geom_sf(data = aus_hr, fill = "seashell2", colour = "grey30", linewidth = 0.3) +
     new_scale_fill() +
     new_scale_colour() +
-    geom_sf(data = marine_parks_cwlth_swc, aes(fill = zone, colour = zone),
+    geom_sf(data = dplyr::arrange(marine_parks_cwlth_swc, grepl("National Park", zone)), aes(fill = zone, colour = zone),
             linewidth = 0.7, alpha = 0.3) +
     scale_fill_manual(values = with(marine_parks_cwlth_swc, setNames(colour, zone)),
                       name   = "Australian Marine Parks",

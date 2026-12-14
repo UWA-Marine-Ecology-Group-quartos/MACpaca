@@ -21,7 +21,7 @@ marine_park_legend <- function() {
       )
     ) +
     ggnewscale::new_scale_color() +
-    geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, linewidth = 0.8) +
+    geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, linewidth = 0.8) +
     scale_colour_manual(
       name   = "Australian Marine Park",
       guide  = "legend",

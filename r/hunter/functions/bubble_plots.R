@@ -45,7 +45,7 @@ bubble_plots <- function(dat,
       )),
       ggnewscale::new_scale_color(),
       geom_sf(
-        data        = marine_parks_amp,
+        data        = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
         aes(colour  = zone),
         fill        = NA,
         show.legend = show_park_legend,

@@ -291,7 +291,7 @@ for (metric_code in names(metric_lookup)) {
     metric = metric_code,
     amp_abbrv = "SWCMP", # TODO park abbreviations
     state_abbrv = "NCMP",
-    metric_label = metric_lookup[[metric_code]]
+    metric_label = paste0("Predicted\n", metric_lookup[[metric_code]])
   )
 
   if (!is.null(p_metric)) {
@@ -769,8 +769,8 @@ ggsave(
 b20_plot_mixed <- b20 %>%
   semi_join(b20.10, by = c("year", "scientific_name")) %>%
   filter(
-    (year == years[1] & status == "Combined") |
-      (year %in% years[-1] & status %in% c("Fished", "No-Take"))
+    (as.numeric(as.character(year)) < 2018 & status == "Combined") | # Pre-zoning years combined
+      (as.numeric(as.character(year)) >= 2018 & status %in% c("Fished", "No-Take"))
   ) %>%
   mutate(
     status = if_else(status %in% c("Combined", "Fished"), "Open", status),

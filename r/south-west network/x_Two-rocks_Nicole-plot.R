@@ -151,7 +151,7 @@ make_zone_panel <- function(plot_limits, mp_amp, mp_state, break_step = 0.1) {
     geom_sf(data = aus, fill = "seashell2", colour = "grey80", linewidth = 0.1) +
 
     # Australian Marine Parks (all, alpha 0.3) — carries the legend
-    geom_sf(data = mp_amp, aes(fill = zone), colour = NA, alpha = 0.3) +
+    geom_sf(data = dplyr::arrange(mp_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.3) +
     scale_fill_manual(
       name   = "Australian Marine Parks",
       guide  = guide_legend(order = 1, ncol = 1,
@@ -164,7 +164,7 @@ make_zone_panel <- function(plot_limits, mp_amp, mp_state, break_step = 0.1) {
     new_scale_fill() +
 
     # Two Rocks (alpha 0.8) — drawn on top for emphasis, excluded from legend
-    geom_sf(data = marine_parks_TR, aes(fill = zone), colour = NA, alpha = 0.8) +
+    geom_sf(data = dplyr::arrange(marine_parks_TR, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
     scale_fill_manual(
       guide  = "none",
       values = with(mp_amp, setNames(colour, zone)),

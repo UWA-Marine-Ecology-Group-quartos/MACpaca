@@ -287,7 +287,7 @@ save_paginated_overview <- function(occ_points, file_stem) {
                aes(x = longitude_dd, y = latitude_dd, size = count,
                    colour = as.factor(year)),
                alpha = 0.8) +
-    scale_size_continuous(name = "MaxN", range = c(1.5, 5)) +
+    scale_size_continuous(breaks = function(x) unique(round(pretty(x))), name = "MaxN", range = c(1.5, 5)) +
     scale_colour_manual(name = "Year", values = year_colours) +
     guides(colour = guide_legend(order = 1),
            size = guide_legend(order = 2)) +

@@ -45,7 +45,7 @@ file.sources <- list.files(pattern = "*.R", path = "functions/", full.names = T)
 sapply(file.sources, source, .GlobalEnv)
 
 # TODO Set cropping extent - larger than most zoomed out plot
-e <- ext(152.2,153.1,-32.7,  -32.31)
+e <- ext(151.975, 153.15, -32.7975, -32.2125)
 
 # Load necessary spatial files
 sf_use_s2(T)
@@ -112,8 +112,8 @@ bathdf <- as.data.frame(bathy, xy = T)
 
 # 1. Location overview plot
 # Set plot inputs
-plot_limits <- c(152.2,153.1,-32.7,  -32.31) # TODO Extent of the main plot
-study_limits <- c(152.2,153.1,-32.7,  -32.31) # TODO Extent of sampling
+plot_limits <- c(151.975, 153.15, -32.7975, -32.2125) # TODO Extent of the main plot
+study_limits <- c(152.25, 153.125, -32.74875, -32.26125) # TODO Extent of sampling
 annotation_labels <- data.frame(x = c(152.32044, 152.526341), # TODO Labels for annotation e.g. nearby towns
                                 y = c(-32.61745,-32.4391539),
                                 label = c("Boughton Island", "Seal Rocks"))

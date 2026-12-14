@@ -14,7 +14,7 @@ name <- config$name
 park <- config$park
 
 # TODO Change pdf_name to your quarto name
-pdf_name <- "Project 4.21-[TEMPLATE]-2-Appendix A-q-Natural values.pdf"
+pdf_name <- "Abrolhos Marine Park-Appendix A-Natural values.pdf"
 
 dest_dir <- paste0("D:/GIT/australian-marine-parks/quartos/", park)
 if (!dir.exists(dest_dir)) dir.create(dest_dir, recursive = TRUE)

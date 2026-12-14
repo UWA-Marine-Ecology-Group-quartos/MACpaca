@@ -15,7 +15,7 @@ site_plot <- function(site_limits, # Tighter zoom for this plot
                       values = with(marine_parks_state, setNames(colour, zone)),
                       guide  = guide_legend(order = 2)) +
     new_scale_fill() +
-    geom_sf(data = marine_parks_amp, aes(fill = zone), colour = NA, alpha = 0.8) +
+    geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
     scale_fill_manual(name = "Australian Marine Parks",
                       values = with(marine_parks_amp, setNames(colour, zone)),
                       guide  = guide_legend(order = 3)) +

@@ -4,7 +4,7 @@ subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 format:
   pdf:
-    output-file: "Project 4.21-Abrolhos-2-Appendix B-q-Pressures.pdf"
+    output-file: "Abrolhos Marine Park-Appendix B-Pressures.pdf"
     geometry:
       - top=2cm
       - bottom=2.5cm

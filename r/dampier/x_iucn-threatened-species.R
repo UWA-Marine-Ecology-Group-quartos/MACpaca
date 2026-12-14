@@ -85,7 +85,7 @@ ggplot() +
   geom_sf(data = terrnp, aes(fill = leg_catego), colour = NA, alpha = 0.8) +
   terr_fills +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(fill = zone), colour = NA, alpha = 0.8) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, alpha = 0.8) +
   scale_fill_manual(name = "Australian Marine Parks", guide = "legend",
                     values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +

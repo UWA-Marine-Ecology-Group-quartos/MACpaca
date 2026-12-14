@@ -6,10 +6,6 @@ library(tidyverse)
 library(sf)
 library(patchwork)
 
-# Load functions
-file.sources = list.files(pattern = "*.R", path = "functions/", full.names = T)
-sapply(file.sources, source, .GlobalEnv)
-
 # # Set the study name
 script_dir <- dirname(
   rstudioapi::getActiveDocumentContext()$path
@@ -22,15 +18,20 @@ config <- yaml::read_yaml(
 name <- config$name
 park <- config$park
 
+# Load functions
+file.sources <- list.files(pattern = "*.R", path = paste0("r/", park, "/functions/"), full.names = TRUE)
+sapply(file.sources, source, .GlobalEnv)
+
+
 # TODO Set the extent of the study
-e <- ext(115.04, 115.60, -33.67, -33.346)
+e <- ext(120.4, 122.1, -34.8, -33.6)
 
 # Read in shapefile data for maps
 aus <- st_read("data/south-west network/spatial/shapefiles/aus-shapefile-w-investigator-stokes.shp")
 ausc <- st_crop(aus, e)
 
 marine_parks <- st_read("data/south-west network/spatial/shapefiles/western-australia_marine-parks-all.shp") %>%
-  dplyr::filter(name %in% c("Geographe", "Ngari Capes")) # TODO select relevant parks
+  dplyr::filter(name %in% c("South-west Corner")) # TODO select relevant parks
 marine_parks <- st_crop(marine_parks, e)
 
 # Spatial plots
@@ -41,10 +42,20 @@ names(sst)
 sst <- sst[[c("Jan", "Mar", "May", "Jul", "Sep", "Nov")]]
 names(sst)
 
-prediction_limits = c(115.05, 115.592, -33.67, -33.346)
+prediction_limits = c(120.7, 121.8, -34.6, -33.8)
+
+# Map axis labels (2 longitude, 3 latitude) and larger text
+map_style <- list(
+  scale_x_continuous(breaks = c(120.9, 121.6)),
+  scale_y_continuous(breaks = c(-34.5, -34.2, -33.9)),
+  theme(axis.text = element_text(size = 12),
+        strip.text = element_text(size = 14),
+        legend.text = element_text(size = 12),
+        legend.title = element_text(size = 13))
+)
 
 plot_sst(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  map_style
 
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_SST.png"),
@@ -63,26 +74,13 @@ ggplot(sst_anom, aes(x = year, y = anomaly, fill = anomaly > 0)) +
 ggsave(paste0("plots/", park, "/pressures/", name, "_SST_anomaly.png"),
        height = 3.5, width = 8, dpi = 600, bg = "white", units = "in")
 
-## Rainfall anomaly
-rain_anom <- readRDS(paste0("data/", park, "/spatial/oceanography/", name, "_rainfall_anomaly.rds"))
-
-ggplot(rain_anom, aes(x = year, y = anomaly, fill = anomaly > 0)) +
-  geom_col() +
-  geom_hline(yintercept = 0) +
-  scale_fill_manual(values = c("TRUE" = "#1E88E5", "FALSE" = "#D81B60"), guide = "none") +
-  labs(x = "Year", y = "Rainfall anomaly (mm)") +
-  theme_classic()
-
-ggsave(paste0("plots/", park, "/pressures/", name, "_rainfall_anomaly.png"),
-       height = 3.5, width = 8, dpi = 600, bg = "white", units = "in")
-
 ## SLA
 sla <- rast(paste0("data/", park, "/spatial/oceanography/", name, "_SLA_raster.rds")) %>%
   subset(names(.) %in% c("Jan", "Mar", "May", "Jul", "Sep", "Nov"))
 names(sla)
 
 plot_sla(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  map_style
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_SLA.png"),
        height = 4.5, width = 8, dpi = 600, bg = "white", units = "in")
@@ -92,7 +90,7 @@ dhw <- rast(paste0("data/", park, "/spatial/oceanography/", name, "_DHW_raster.r
 names(dhw)
 
 plot_dhw(prediction_limits) +
-  theme(axis.text = element_text(size = 6))
+  map_style
 
 ggsave(paste0("plots/", park, "/pressures/", name, "_DHW.png"),
        height = 3.5, width = 8, dpi = 600, bg = "white", units = "in")

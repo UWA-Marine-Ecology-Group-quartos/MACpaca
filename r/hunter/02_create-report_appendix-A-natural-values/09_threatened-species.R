@@ -170,7 +170,8 @@ threatened_species <- threatened_obs %>%
       )
     )
   ) %>%
-  dplyr::arrange(dplyr::desc(n_samples), scientific_name)
+  dplyr::arrange(match(listing, iucn_categories), # Order by IUCN category
+                 dplyr::desc(n_samples), scientific_name)
 
 # TODO Check this list against the current EPBC and IUCN listings before it goes
 # in the report - the CheckEM table is a snapshot and listings are revised
@@ -260,7 +261,7 @@ base_map <- function() {
     geom_sf(data = ausc, fill = "seashell2", colour = "grey80", linewidth = 0.1),
 
     geom_sf(
-      data        = marine_parks_amp,
+      data        = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
       aes(colour  = zone),
       fill        = NA,
       linewidth   = 0.2,

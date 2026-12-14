@@ -14,10 +14,10 @@
 --]]
 
 -- Default for this appendix. YAML, if present, wins over this.
-local fig_prefix = "A1."
+local fig_prefix = "C."
 
 -- Only run for HTML targets - PDF keeps its existing LaTeX-driven numbering.
-if not FORMAT:match("html") then
+if not (FORMAT:match("html") or FORMAT:match("docx")) then
   return {}
 end
 
@@ -62,6 +62,8 @@ end
 -- next to a \renewcommand{\thefigure}{...}), and all of them need to apply.
 local function RawBlock(el)
   if el.format == "tex" or el.format == "latex" then
+    local start = el.text:match("setcounter{figure}{(%d+)}")
+    if start then flat_counter = tonumber(start) end
     if el.text:find("setcounter{metric}", 1, true) then
       metric = flat_counter
     end

@@ -527,7 +527,7 @@ make_benthic_closures_map <- function(plot_limits,
   if (has_cwlth_npz) {
     p <- p +
       new_scale_fill() +
-      geom_sf(data = cwlth_in_extent, aes(fill = zone),
+      geom_sf(data = dplyr::arrange(cwlth_in_extent, grepl("National Park", zone)), aes(fill = zone),
               colour = NA, linewidth = 0.1, alpha = 0.75) +
       scale_fill_manual(
         name   = "Commonwealth closures",

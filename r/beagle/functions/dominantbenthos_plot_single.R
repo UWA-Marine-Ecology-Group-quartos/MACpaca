@@ -69,7 +69,7 @@ p_out <- p +
   ggnewscale::new_scale_color() +
   geom_sf(data = cwatr, colour = "firebrick", linewidth = 0.6) +
   geom_sf(
-    data = marine_parks_amp,
+    data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
     aes(colour = zone),
     fill         = NA,
     show.legend  = FALSE,

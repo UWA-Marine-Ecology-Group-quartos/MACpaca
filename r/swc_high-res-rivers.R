@@ -72,7 +72,7 @@ ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "turbo", direction = 1) +
   new_scale_fill() +
   geom_sf(data = aus) +
-  geom_sf(data = mps, aes(colour = zone), fill = NA) +
+  geom_sf(data = dplyr::arrange(mps, grepl("National Park", zone)), aes(colour = zone), fill = NA) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                     values = with(mps, setNames(colour, zone))) +
   theme_minimal() +

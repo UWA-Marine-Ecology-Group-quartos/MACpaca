@@ -50,7 +50,7 @@ categoricalhabitat_plot_single <- function(pred_plot, prediction_limits, habitat
     ) +
     geom_sf(data = ausc, fill = "seashell2", colour = "grey80", linewidth = 0.5) +
     geom_sf(
-      data        = marine_parks_amp,
+      data        = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
       aes(colour  = zone),
       fill        = NA,
       linewidth   = 1.2,
@@ -68,8 +68,8 @@ categoricalhabitat_plot_single <- function(pred_plot, prediction_limits, habitat
     scale_colour_manual(values = with(wasanc, setNames(colour, zone))) +
     new_scale_color() +
     geom_sf(data = cwatr, colour = "red", linewidth = 0.9) +
-    scale_x_continuous(breaks = scales::breaks_width(0.3)) +
-    scale_y_continuous(breaks = scales::breaks_width(0.04)) +
+    scale_x_continuous(breaks = c(114.6, 114.9)) +
+    scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 2)) +
     coord_sf(
       xlim = c(prediction_limits[1], prediction_limits[2]),
       ylim = c(prediction_limits[3], prediction_limits[4]),

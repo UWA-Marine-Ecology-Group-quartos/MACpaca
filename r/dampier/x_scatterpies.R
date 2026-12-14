@@ -124,7 +124,7 @@ ggplot() +
                        na.value = "#6794d6", name = "Depth")  +
   new_scale_fill() +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
-  geom_sf(data = marine_parks_amp, aes(fill = zone), colour = NA, show.legend = F,
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(fill = zone), colour = NA, show.legend = F,
           linewidth = 0.75, alpha = 0.5) +
   scale_fill_manual(name = "Australian Marine Parks",
                       values = with(marine_parks_amp, setNames(colour, zone))) +

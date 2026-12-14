@@ -54,7 +54,7 @@ bubble_plots <- function(dat,
     list(
       ggnewscale::new_scale_color(),
       geom_sf(
-        data        = amp_by_year,
+        data        = dplyr::arrange(amp_by_year, grepl("National Park", zone)),
         aes(colour  = zone),
         fill        = NA,
         show.legend = show_park_legend,

@@ -44,7 +44,7 @@ depth <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "viridis", name = "Depth") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +
@@ -59,7 +59,7 @@ aspect <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "inferno", name = "Aspect") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +
@@ -74,7 +74,7 @@ roughness <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "turbo", name = "Roughness") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +
@@ -89,7 +89,7 @@ detrended <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "rocket", name = "Detrended") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +
@@ -114,7 +114,7 @@ depth <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "viridis", name = "Depth (250m res)") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +
@@ -129,7 +129,7 @@ mb_depth <- ggplot() +
   scale_fill_viridis_c(na.value = NA, option = "viridis", name = "Depth (30m res)") +
   geom_sf(data = ausc, fill = "seashell2", colour = "grey80", size = 0.1) +
   new_scale_fill() +
-  geom_sf(data = marine_parks_amp, aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
+  geom_sf(data = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)), aes(colour = zone), fill = NA, alpha = 0.8, linewidth = 1, show.legend = F) +
   scale_colour_manual(name = "Australian Marine Parks", guide = "legend",
                       values = with(marine_parks_amp, setNames(colour, zone))) +
   new_scale_fill() +

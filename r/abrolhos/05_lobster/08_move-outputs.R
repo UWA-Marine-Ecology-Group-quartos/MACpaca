@@ -4,7 +4,7 @@ rm(list = ls())
 config <- yaml::read_yaml("r/abrolhos/05_lobster/00_config.yml")
 park <- config$park
 
-report_name <- "Project 4.21-Abrolhos-2-Appendix A-q-Lobster"
+report_name <- "Abrolhos Marine Park-Appendix A-Lobster"
 extensions  <- c("html", "pdf")
 
 source_dir <- file.path("r", park, "05_lobster")

@@ -245,9 +245,7 @@ x_breaks <- seq(floor(map_limits[1] / label_interval_x) * label_interval_x,
                 ceiling(map_limits[2] / label_interval_x) * label_interval_x,
                 by = label_interval_x)
 
-y_breaks <- seq(floor(map_limits[3] / label_interval_y) * label_interval_y,
-                ceiling(map_limits[4] / label_interval_y) * label_interval_y,
-                by = label_interval_y)
+y_breaks <- round(map_limits[3] + c(0.1, 0.5, 0.9) * (map_limits[4] - map_limits[3]), 1) # Three labels
 
 base_map <- function() {
   list(
@@ -284,14 +282,14 @@ save_paginated_overview <- function(occ_points, file_stem) {
     base_map() +
     geom_point(data = all_drops,
                aes(x = longitude_dd, y = latitude_dd),
-               colour = "grey80", size = 0.3) +
+               colour = "grey80", size = 0.5) +
     geom_point(data = occ_points,
                aes(x = longitude_dd, y = latitude_dd, size = count,
                    colour = as.factor(year)),
                alpha = 0.8) +
-    scale_size_continuous(name = "MaxN", range = c(1.5, 5)) +
+    scale_size_continuous(breaks = function(x) unique(round(pretty(x))), name = "MaxN", range = c(2.5, 6.5)) +
     scale_colour_manual(name = "Year", values = year_colours) +
-    guides(colour = guide_legend(order = 1),
+    guides(colour = guide_legend(order = 1, override.aes = list(size = 6)), # Bigger year dots in legend
            size = guide_legend(order = 2)) +
     theme(strip.text = element_text(face = "italic", size = 16),
           axis.text = element_text(size = 18),

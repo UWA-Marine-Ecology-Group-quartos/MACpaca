@@ -16,8 +16,8 @@ name <- config$name
 park <- config$park
 
 # TODO Change pdf_name/html_name to your quarto output names
-pdf_name <- "Project 4.21-SWC-western-arm-2-Appendix A1-q-Natural values.pdf"
-html_name <- "Project 4.21-SWC-western-arm-2-Appendix A1-q-Natural values.html"
+pdf_name <- "Project 4.21-South-west Corner-2-Appendix C-q-Natural values (Western arm).pdf"
+html_name <- "Project 4.21-South-west Corner-2-Appendix C-q-Natural values (Western arm).html"
 html_files_dir <- "10_quarto_files" # supporting folder Quarto generates alongside the HTML
 
 source_dir <- paste0(
@@ -42,6 +42,14 @@ if (file.exists(file.path(source_dir, pdf_name))) {
   message("Moved PDF to: ", dest_pdf_path)
 } else {
   message("No PDF found to move at: ", file.path(source_dir, pdf_name))
+}
+
+# --- Move the Word doc ---
+docx_name <- sub("\\.pdf$", ".docx", pdf_name)
+if (file.exists(file.path(source_dir, docx_name))) {
+  if (file.exists(file.path(dest_dir, docx_name))) file_delete(file.path(dest_dir, docx_name))
+  file_move(path = file.path(source_dir, docx_name), new_path = file.path(dest_dir, docx_name))
+  message("Moved Word doc to: ", file.path(dest_dir, docx_name))
 }
 
 # --- Move the HTML ---

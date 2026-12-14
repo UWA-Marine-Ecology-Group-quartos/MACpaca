@@ -69,9 +69,6 @@ parks:
       - {label: BOSS · SWC west, id: 87}
       - {label: BOSS · SWC east, id: 78}
       - {label: BOSS · E. Recherche, id: 77}
-    planned:
-      - {code: B, title: Pressures}
-      - {code: C, title: Data analysis}
 
   - name: Geographe Marine Park
     network: south-west
@@ -103,9 +100,6 @@ parks:
     syntheses:
       - {label: BRUV, id: 70}
       - {label: BOSS, id: 77}
-    planned:
-      - {code: B, title: Pressures}
-      - {code: C, title: Data analysis}
 
   - name: South-west Corner Marine Park
     subtitle: Eastern Arm
@@ -124,9 +118,6 @@ parks:
     syntheses:
       - {label: BRUV, id: 69}
       - {label: BOSS, id: 78}
-    planned:
-      - {code: B, title: Pressures}
-      - {code: C, title: Data analysis}
 
   - name: South-west Corner Marine Park
     subtitle: Western Arm

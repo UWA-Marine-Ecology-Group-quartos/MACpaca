@@ -50,7 +50,7 @@ categoricalhabitat_plot_single <- function(pred_plot, prediction_limits, habitat
     ) +
     geom_sf(data = ausc, fill = "seashell2", colour = "grey80", linewidth = 0.5) +
     geom_sf(
-      data        = marine_parks_amp,
+      data        = dplyr::arrange(marine_parks_amp, grepl("National Park", zone)),
       aes(colour  = zone),
       fill        = NA,
       linewidth   = 1.2,
