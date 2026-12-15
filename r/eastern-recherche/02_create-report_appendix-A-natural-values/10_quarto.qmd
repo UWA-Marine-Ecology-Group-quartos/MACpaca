@@ -255,6 +255,14 @@ show_png(hab("predicted-reef-and-se_", yr_suffix, ".png"))
 show_png(hab("predicted-individual-habitat_sand_", benthos_suffix, ".png"))
 ```
 
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Sand: modelled (predicted) probability of occurrence from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+p_control <- read_plot(hab("control-plot_sand.rds"))
+p_control
+```
+
 {{< pagebreak >}}
 
 ### Macroalgae
@@ -270,6 +278,14 @@ show_png(hab("predicted-individual-habitat_sand_", benthos_suffix, ".png"))
 show_png(hab("predicted-individual-habitat_macroalgae_", benthos_suffix, ".png"))
 ```
 
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Macroalgae: modelled (predicted) probability of occurrence from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+p_control <- read_plot(hab("control-plot_macroalgae.rds"))
+p_control
+```
+
 {{< pagebreak >}}
 
 ### Sessile invertebrates
@@ -283,6 +299,14 @@ show_png(hab("predicted-individual-habitat_macroalgae_", benthos_suffix, ".png")
 #| fig-height: 5
 #| fig-cap: "Sessile invertebrates: spatial plots of distribution probability and uncertainty from stereo-BRUV and drop-camera groundtruthing, pooled across survey years. ERMP = Eastern Recherche Marine Park (Commonwealth). Commonwealth marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contour at 30 m is shown."
 show_png(hab("predicted-individual-habitat_sessile-invertebrates_", benthos_suffix, ".png"))
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3
+#| fig-cap: "Sessile invertebrates: modelled (predicted) probability of occurrence from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+p_control <- read_plot(hab("control-plot_sessile-invertebrates.rds"))
+p_control
 ```
 
 {{< pagebreak >}}
@@ -319,7 +343,7 @@ p_bubble
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Species richness: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+#| fig-cap: "Demersal fish - Species richness: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth)."
 p_control <- read_plot(fish("control-plot_species-richness-per-bruv.rds"))
 p_control
 ```
@@ -356,7 +380,7 @@ show_png(fish("predicted-individual-fish-metric_whole-assemblage_", yr_suffix, "
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Total abundance: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+#| fig-cap: "Demersal fish - Total abundance: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth)."
 p_control <- read_plot(fish("control-plot_total-abundance-per-bruv.rds"))
 p_control
 ```
@@ -393,7 +417,7 @@ show_png(fish("predicted-individual-fish-metric_total-abundance_", yr_suffix, ".
 ```{r}
 #| fig-width: 7
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. ERMP = Eastern Recherche Marine Park (Commonwealth). \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. ERMP = Eastern Recherche Marine Park (Commonwealth). \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
 p_control <- read_plot(fish("control-plot_large-reef-fish-index-biomass-g-per-bruv.rds"))
 p_control
 ```
@@ -432,7 +456,7 @@ show_png(fish("predicted-individual-fish-metric_large-reef-fish-index_", yr_suff
 ```{r}
 #| fig-width: 7
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Reef Fish Thermal Index: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. Annual sea surface temperature (black line, grey band = SD) from NOAA OISST v2.1 is overlaid. ERMP = Eastern Recherche Marine Park (Commonwealth)."
+#| fig-cap: "Demersal fish - Reef Fish Thermal Index: modelled (predicted) values from the final model, by zone and depth contour. Values are an average across all survey years (2022 and 2025), plotted at 2025. Annual sea surface temperature (black line, grey band = SD) from NOAA OISST v2.1 is overlaid. ERMP = Eastern Recherche Marine Park (Commonwealth)."
 p_control <- read_plot(fish("control-plot_community-thermal-index-c.rds"))
 p_control
 ```
