@@ -55,7 +55,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
   # ------------------------------------------------------------
   theme_left <- theme(
     axis.title        = element_blank(),
-    axis.text         = element_text(size = 9),
+    axis.text         = element_text(size = 11),
     axis.ticks        = element_line(linewidth = 0.2),
     panel.grid.major  = element_line(linewidth = 0.2, colour = "grey85"),
     panel.grid.minor  = element_blank(),
@@ -138,8 +138,8 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
         override.aes = list(fill = NA, linewidth = 1),
         title.theme  = element_text(size = 9, face = "bold")
       )),
-      scale_x_continuous(breaks = scales::breaks_width(0.3)),
-      scale_y_continuous(breaks = scales::breaks_width(0.04)),
+      scale_x_continuous(breaks = c(114.6, 114.9)),
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 2)),
       coord_sf(
         xlim   = c(prediction_limits[1], prediction_limits[2]),
         ylim   = c(prediction_limits[3], prediction_limits[4]),
@@ -151,7 +151,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       y_theme,
       x_theme,
       theme(
-        plot.title = element_text(hjust = 0.5, face = "bold", size = 11)
+        plot.title = element_text(hjust = 0.5, face = "bold", size = 13)
       )
     )
   }
@@ -207,9 +207,9 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
         option   = "A",
         na.value = "transparent",
         name     = "Normalised\ncombined SE",
-        limits   = se_limits,
+        limits   = c(0, 1),
+        breaks   = c(0, 0.5, 1),
         oob      = scales::squish
-
       ) +
       ggtitle(if (i == 1) "Standard Error" else NULL) +
       build_base(col = 2, show_x = i == length(yrs), show_park_legend = FALSE)
@@ -223,7 +223,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       annotate(
         "text", x = 0.5, y = 0.5,
         label = label, angle = 90,
-        fontface = "bold", size = 3.5
+        fontface = "bold", size = 6
       )
   }
 
@@ -240,8 +240,8 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
       legend.box           = "horizontal",
       legend.box.just      = "centre",
       legend.justification = "centre",
-      legend.title         = element_text(size = 9, margin = margin(b = 2, r = 3)),
-      legend.text          = element_text(size = 8),
+      legend.title         = element_text(size = 12, margin = margin(b = 2, r = 3)),
+      legend.text          = element_text(size = 11),
       legend.key.height    = unit(0.3, "cm"),
       legend.key.width     = unit(0.42, "cm"),
       legend.spacing.x     = unit(6, "mm"),
@@ -304,7 +304,8 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
         option   = "A",
         na.value = "transparent",
         name     = "Normalised\ncombined SE",
-        limits   = se_limits,
+        limits   = c(0, 1),
+        breaks   = c(0, 0.5, 1),
         oob      = scales::squish,
         guide    = guide_colorbar(title.position = "top", title.hjust = 0.5,
                                   title.vjust = 0.5, label.hjust = 0)
@@ -391,7 +392,7 @@ dominantbenthos_plot_multi <- function(dat_list, prediction_limits, habitat_look
     p_out,
     legend_top,
     NULL,
-    marine_park_legend(),
+    marine_park_legend(text_size = 14),
     ncol        = 1,
     rel_heights = c(0.98, 0.24, 0.06, 0.145)
   )

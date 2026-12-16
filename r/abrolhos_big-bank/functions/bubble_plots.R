@@ -5,15 +5,26 @@ bubble_plots <- function(dat,
                          marine_parks_amp,
                          prediction_limits,
                          wasanc = NULL,
-                         size_range   = c(1, 6),
-                         park_linewidth = 0.8) {
+                         bubble_limits = NULL,
+                         size_range   = c(1, 9),
+                         n_size_breaks = 6,
+                         park_linewidth = 0.8,
+                         bathy = NULL) {
 
   plot_state <- !is.null(wasanc) && nrow(wasanc) > 0
 
+  # Bubble plots can be zoomed in tighter than the prediction surface. Falls
+  # back to prediction_limits when bubble_limits is not supplied.
+  if (is.null(bubble_limits)) bubble_limits <- prediction_limits
+
   # ---- background map layer (drawn first, under the bubbles) ----
   build_background <- function() {
-    list(
-      geom_sf(data = ausc, fill = "seashell2", colour = "black", linewidth = 0.2)
+    c(
+      # Bathymetry contours (30, 70 and 200 m), same as the prediction plots
+      if (!is.null(bathy)) list(geom_contour(data = bathy, aes(x = x, y = y, z = Depth),
+                                             colour = "black", breaks = c(-30, -70, -200),
+                                             linewidth = 0.2)),
+      list(geom_sf(data = ausc, fill = "seashell2", colour = "black", linewidth = 0.2))
     )
   }
 
@@ -91,6 +102,15 @@ bubble_plots <- function(dat,
                       status, year, count) %>%
       dplyr::filter(!is.na(count))
 
+    # Shared breaks so the colour and size guides merge into one legend with
+    # n_size_breaks keys, showing the full range of bubble sizes.
+    size_breaks <- scales::breaks_pretty(n = n_size_breaks)(
+      range(plot_dat$count, na.rm = TRUE)
+    )
+    size_breaks <- size_breaks[size_breaks >= min(plot_dat$count, na.rm = TRUE) &
+                                 size_breaks <= max(plot_dat$count, na.rm = TRUE)]
+    size_breaks <- unique(round(size_breaks)) # MaxN is a whole number
+
     ggplot() +
       build_background() +
       geom_point(
@@ -102,17 +122,21 @@ bubble_plots <- function(dat,
       scale_colour_viridis_c(
         name   = legend_title,
         option = "viridis",
+        breaks = size_breaks,
         guide  = guide_legend()
       ) +
-      scale_size_continuous(breaks = function(x) unique(round(pretty(x))), 
-        name  = legend_title,
-        range = size_range
+      scale_size_continuous(
+        name   = legend_title,
+        range  = size_range,
+        breaks = size_breaks
       ) +
       ggnewscale::new_scale_color() +
       build_parks(show_park_legend = FALSE) +
+      scale_x_continuous(breaks = c(113.1, 113.2)) +
+      scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)) +
       coord_sf(
-        xlim   = c(prediction_limits[1], prediction_limits[2]),
-        ylim   = c(prediction_limits[3], prediction_limits[4]),
+        xlim   = c(bubble_limits[1], bubble_limits[2]),
+        ylim   = c(bubble_limits[3], bubble_limits[4]),
         crs    = 4326,
         expand = FALSE
       ) +

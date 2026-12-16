@@ -28,8 +28,8 @@ park <- config$park
 
 # TODO Change pdf_name/html_name to your quarto output names - these must match
 # the output-file entries in the YAML header of 10_quarto.qmd exactly
-pdf_name  <- "Project 4.21-Abrolhos-Clio-Bank-Appendix A-q-Natural values.pdf"
-html_name <- "Project 4.21-Abrolhos-Clio-Bank-Appendix A-q-Natural values.html"
+pdf_name  <- "Abrolhos Marine Park-Clio Bank-Appendix A-Natural values.pdf"
+html_name <- "Abrolhos Marine Park-Clio Bank-Appendix A-Natural values.html"
 
 # Supporting folder Quarto generates alongside the HTML. Named after the qmd,
 # so this only holds while the report is 10_quarto.qmd.

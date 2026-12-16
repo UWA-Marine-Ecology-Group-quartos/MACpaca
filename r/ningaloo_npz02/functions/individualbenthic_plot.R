@@ -31,7 +31,7 @@ individualbenthic_plot <- function(habitat_name,
   # ---- Theme variants ----
   theme_left <- theme(
     axis.title = element_blank(),
-    axis.text = element_text(size = 9),
+    axis.text = element_text(size = 11),
     axis.ticks = element_line(linewidth = 0.2),
     panel.grid.major = element_line(linewidth = 0.2, colour = "grey85"),
     panel.grid.minor = element_blank(),
@@ -87,8 +87,8 @@ individualbenthic_plot <- function(habitat_name,
       ),
       geom_sf(data = cwatr, colour = "firebrick", linewidth = 0.6),
       scale_colour_manual(values = with(marine_parks_amp, setNames(colour, zone))),
-      scale_x_continuous(breaks = scales::breaks_width(0.1)),
-      scale_y_continuous(breaks = scales::breaks_width(0.1)),
+      scale_x_continuous(breaks = c(113.45, 113.6)),
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 1)),
       coord_sf(
         xlim = c(prediction_limits[1], prediction_limits[2]),
         ylim = c(prediction_limits[3], prediction_limits[4]),
@@ -100,7 +100,7 @@ individualbenthic_plot <- function(habitat_name,
       y_theme,
       x_theme,
       theme(
-        plot.title = element_text(hjust = 0.5, face = "bold", size = 12)
+        plot.title = element_text(hjust = 0.5, face = "bold", size = 13)
       )
     )
   }
@@ -144,7 +144,7 @@ individualbenthic_plot <- function(habitat_name,
     ggplot() +
       theme_void() +
       annotate("text", x = 0.5, y = 0.5, label = label,
-               angle = 90, fontface = "bold", size = 4.5)
+               angle = 90, fontface = "bold", size = 5)
   }
 
   # ---- Combine ----

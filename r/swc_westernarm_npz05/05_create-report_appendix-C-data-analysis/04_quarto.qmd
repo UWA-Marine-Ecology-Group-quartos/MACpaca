@@ -1,12 +1,14 @@
 ---
-title: "Appendix C2 - South-west Corner Marine Park (western arm) Data Analysis Report"
+title: "Appendix B (continued) - South-west Corner Marine Park Data Analysis Report"
 subtitle: "South-west Marine Parks Network"
 abstract-title: ""
 filters:
   - appendix-c-numbering.lua
+  - path: table-numbering.lua
+    at: post-render
 format:
   pdf:
-    output-file: "Project 4.21-swc_westernarm-3-Appendix C2-q-Data analysis.pdf"
+    output-file: "Project 4.21-South-west Corner-3-Appendix B-q-Data analysis (NPZ05).pdf"
     fig-pos: 'H'
     geometry:
       - top=2cm
@@ -25,15 +27,17 @@ format:
         \floatplacement{figure}{H}
         % Holds a figure's number while its per-year sub-figures are numbered.
         \newcounter{parentfig}
-        \renewcommand{\thefigure}{C2.\arabic{figure}}
-        \renewcommand{\thetable}{C2.\arabic{table}}
+        \renewcommand{\thefigure}{B.\arabic{figure}}
+        \renewcommand{\thetable}{B.\arabic{table}}
         \captionsetup{format=plain, indention=0pt}
+  docx:
+    output-file: "Project 4.21-South-west Corner-3-Appendix B-q-Data analysis (NPZ05).docx"
   html:
     date: today
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-swc_westernarm-3-Appendix C2-q-Data analysis.html"
+    output-file: "Project 4.21-South-west Corner-3-Appendix B-q-Data analysis (NPZ05).html"
     fig-dpi: 96
     embed-resources: true
     include-in-header:
@@ -56,9 +60,9 @@ format:
       text: |
         <script>
         // appendix-c-numbering.lua only numbers figures - tables are prefixed
-        // here, flat as C2.<n> to match the PDF's \thetable.
+        // here, flat as B.<n> to match the PDF's \thetable.
         (function () {
-          var tbl = 0;
+          var tbl = 4; // continues on from the western arm
           document.querySelectorAll("#quarto-document-content figcaption.quarto-float-tbl").forEach(function (el) {
             tbl += 1;
             // el.innerHTML re-serialises a non-breaking space as the literal
@@ -66,7 +70,7 @@ format:
             // does not match it - match either form here.
             el.innerHTML = el.innerHTML.replace(
               /^(\s*Table(?:\s|&nbsp;)+)\d+/,
-              "$1C2." + tbl
+              "$1B." + tbl
             );
           });
         })();
@@ -126,14 +130,20 @@ curve_caption <- function(yr) {
 }
 ```
 
-# Data Analysis
+```{=latex}
+% Continues on from the western arm in report Appendix B
+\setcounter{figure}{4}
+\setcounter{table}{4}
+```
+
+# B.2 Data analysis for the western arm NPZ05
 
 Statistical methods and model selection results underpinning the natural values
-reported in Appendix A.
+reported in Appendix C.
 
 {{< pagebreak >}}
 
-## Benthic ecosystem extent
+## B.2.1 Benthic ecosystem extent
 
 ```{r}
 #| label: tbl-c1-1
@@ -148,14 +158,8 @@ build_habitat_model_table(habitat_table)
 knitr::include_graphics(fig("habitat-importance.png"))
 ```
 
-```{=latex}
-\setcounter{parentfig}{\numexpr\value{figure}+1\relax}
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{C2.\arabic{parentfig}.\arabic{figure}}
-```
 {{< pagebreak >}}
 
-## 2020
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -165,7 +169,6 @@ knitr::include_graphics(fig("habitat-response-curves_2020.png"))
 ```
 {{< pagebreak >}}
 
-## 2021
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -175,7 +178,6 @@ knitr::include_graphics(fig("habitat-response-curves_2021.png"))
 ```
 {{< pagebreak >}}
 
-## 2024
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
@@ -185,16 +187,10 @@ knitr::include_graphics(fig("habitat-response-curves_2024.png"))
 ```
 {{< pagebreak >}}
 
-## 2025
 ```{r}
 #| out-width: "80%"
 #| out-height: "80%"
 #| fig-align: center
 #| fig-cap: !expr curve_caption("2025")
 knitr::include_graphics(fig("habitat-response-curves_2025.png"))
-```
-
-```{=latex}
-\setcounter{figure}{\value{parentfig}}
-\renewcommand{\thefigure}{C2.\arabic{figure}}
 ```

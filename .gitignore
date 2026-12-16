@@ -47,3 +47,6 @@ data/sw-coast/spatial/rasters/sw-coast_bathymetry-derivatives.rds
 
 # Local website build output
 _site/
+
+# Raw BRUV highlight clips (too big for GitHub) - processed copies go in images/parks/clips/
+clips-raw/

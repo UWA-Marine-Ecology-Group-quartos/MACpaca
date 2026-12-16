@@ -7,7 +7,7 @@ filters:
   - figure-numbering.lua
 format:
   pdf:
-    output-file: "Project 4.21-Eastern Recherche-2-Appendix B-q-Pressures.pdf"
+    output-file: "Eastern Recherche Marine Park-Appendix B-Pressures.pdf"
     fig-pos: 'H'
     geometry:
       - top=2cm
@@ -30,7 +30,7 @@ format:
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-Eastern Recherche-2-Appendix B-q-Pressures.html"
+    output-file: "Eastern Recherche Marine Park-Appendix B-Pressures.html"
     fig-dpi: 96
     embed-resources: true
 toc: true
@@ -76,6 +76,6 @@ include_graphics(here("plots/eastern-recherche/pressures/eastern-rechercheAMP_DH
 ```
 ```{r}
 #| out-width: "90%"
-#| fig-cap: "Late winter (June-September) sea surface temperature anomaly at the scale of the Eastern Recherche Marine Park from 1850 to 2026, relative to the 1961-1990 average. Red bars represent years warmer than average and blue bars years cooler than average. Data from NOAA ERSST v6, a 2° monthly reconstruction from ship, buoy and Argo float observations, averaged over the 2 ERSST grid cells (113-117°E, 33-35°S) overlapping the park; values before 1940 are less certain due to sparse observations."
+#| fig-cap: "Late winter (June-September) sea surface temperature anomaly at the scale of the Eastern Recherche Marine Park from 1850 to 2026, relative to the 1961-1990 average. Red bars represent years warmer than average and blue bars years cooler than average. Data from NOAA ERSST v6, a 2° monthly reconstruction from ship, buoy and Argo float observations, averaged over the 2 ERSST grid cells (121-125°E, 33-35°S) overlapping the park; values before 1940 are less certain due to sparse observations."
 include_graphics(here("plots/eastern-recherche/pressures/eastern-rechercheAMP_SST_anomaly.png"))
 ```

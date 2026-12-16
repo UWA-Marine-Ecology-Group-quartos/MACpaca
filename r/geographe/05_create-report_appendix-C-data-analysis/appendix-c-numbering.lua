@@ -13,7 +13,7 @@
 --]]
 
 -- Only run for HTML targets - PDF keeps its existing LaTeX-driven numbering.
-if not FORMAT:match("html") then
+if not (FORMAT:match("html") or FORMAT:match("docx")) then
   return {}
 end
 
@@ -24,9 +24,9 @@ local sub_mode  = false  -- inside the C.y.z block?
 local function make_label()
   fig = fig + 1
   if sub_mode then
-    return "C." .. tostring(parent) .. "." .. tostring(fig)
+    return "B." .. tostring(parent) .. "." .. tostring(fig)
   else
-    return "C." .. tostring(fig)
+    return "B." .. tostring(fig)
   end
 end
 
@@ -44,6 +44,8 @@ end
 -- escaping as Lua patterns.
 local function RawBlock(el)
   if el.format == "tex" or el.format == "latex" then
+    local start = el.text:match("setcounter{figure}{(%d+)}")
+    if start then fig = tonumber(start) end
     if el.text:find("value{parentfig}", 1, true) then
       -- closing block: hand the count back to the parent figure
       fig      = parent

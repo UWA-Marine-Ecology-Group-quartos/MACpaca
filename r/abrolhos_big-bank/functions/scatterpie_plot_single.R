@@ -31,6 +31,8 @@ scatterpie_plot_single <- function(benthos_year, site_limits, pie_radius = 0.002
     ) +
     labs(x = "Longitude", y = "Latitude", fill = "Habitat") +
     hab_fills +
+    scale_x_continuous(breaks = c(113.1, 113.2)) +
+    scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)) +
     coord_sf(
       xlim = c(site_limits[1], site_limits[2]),
       ylim = c(site_limits[3], site_limits[4]),

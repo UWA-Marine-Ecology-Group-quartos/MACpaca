@@ -95,11 +95,11 @@ controlplot_benthos <- function(data, taxa, amp_abbrv, state_abbrv,
     ) +
     facet_wrap(~depth_class, ncol = 1, scales = "free_y") +
     theme_classic() +
-    scale_x_continuous(breaks = c(2014, 2024)) + # TODO set to your survey years
-    coord_cartesian(xlim = c(2013, 2025), ylim = c(0, NA)) +
-    scale_fill_manual(values = fill_vals, name = "Marine Parks", drop = FALSE) +
-    scale_shape_manual(values = shape_vals, name = "Marine Parks", drop = FALSE) +
-    labs(x = "Year", y = "Mean predicted probability") +
+    scale_x_continuous(breaks = c(2022, 2025)) + # TODO set to your survey years
+    coord_cartesian(xlim = c(2016, 2026), ylim = c(0, NA)) +
+    scale_fill_manual(values = fill_vals, name = "Marine Parks", drop = TRUE) +
+    scale_shape_manual(values = shape_vals, name = "Marine Parks", drop = TRUE) +
+    labs(x = "Year", y = "Predicted probability (modelled)") +
     theme(
       legend.position = "right",
       strip.background = element_blank(),

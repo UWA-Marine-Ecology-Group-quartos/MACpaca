@@ -17,7 +17,7 @@
 --]]
 
 -- Only run for HTML targets - PDF keeps its existing LaTeX-driven numbering.
-if not FORMAT:match("html") then
+if not (FORMAT:match("html") or FORMAT:match("docx")) then
   return {}
 end
 

@@ -5,28 +5,28 @@
 # YOU DO NOT NEED TO EDIT THIS FILE. THIS IS HERE SO THE HTML CAN PICK UP HOW
 # TO NUMBER THE FIGURES
 #
-# Appendix C numbers its figures flat as "C1.<n>" across the whole appendix,
-# and the two habitat response-curve figures as "C1.<parent>.<n>". All of
+# Appendix C numbers its figures flat as "D.<n>" across the whole appendix,
+# and the two habitat response-curve figures as "D.<parent>.<n>". All of
 # that is driven by raw LaTeX counters in 04_quarto.qmd, which pandoc
 # discards for HTML. This filter watches the same raw-LaTeX markers and
 # rebuilds the equivalent labels in the HTML captions.
 --]]
 
 -- Only run for HTML targets - PDF keeps its existing LaTeX-driven numbering.
-if not FORMAT:match("html") then
+if not (FORMAT:match("html") or FORMAT:match("docx")) then
   return {}
 end
 
 local fig       = 0      -- figures in the document (never resets)
 local parent    = 0      -- number the split figure would have taken
-local sub_mode  = false  -- inside the C1.y.z block?
+local sub_mode  = false  -- inside the D.y.z block?
 
 local function make_label()
   fig = fig + 1
   if sub_mode then
-    return "C1." .. tostring(parent) .. "." .. tostring(fig)
+    return "B." .. tostring(parent) .. "." .. tostring(fig)
   else
-    return "C1." .. tostring(fig)
+    return "B." .. tostring(fig)
   end
 end
 
@@ -44,6 +44,8 @@ end
 -- escaping as Lua patterns.
 local function RawBlock(el)
   if el.format == "tex" or el.format == "latex" then
+    local start = el.text:match("setcounter{figure}{(%d+)}")
+    if start then fig = tonumber(start) end
     if el.text:find("value{parentfig}", 1, true) then
       -- closing block: hand the count back to the parent figure
       fig      = parent

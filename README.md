@@ -85,6 +85,32 @@ If you forget step 2, a new `quartos/` folder with reports still gets a basic ca
   The caption on the website reads "Photo: <credit>", or "Image: Australian Marine Parks" when there's no credit, and links to `source`.
 - If a photo file is missing, the card shows a plain grey box until it's added.
 
+### BRUV highlight clips (instead of a park photo)
+
+A park card can show a short looping BRUV clip instead of its photo. Parks without a clip keep their photo.
+
+1. Copy the raw clip from the project's `Working > video analysis > Cool Clips` folder into `clips-raw/` in this repo.
+   `clips-raw/` is git-ignored: raw clips are too big for GitHub (100 MB limit) and are never pushed.
+   Keep the Cool Clips file name. The sample, species and depth are read from it,
+   e.g. `GB-BV-005_C__auratus_36_1m.mp4` → GB-BV-005 · C. auratus · 36.1 m.
+2. Add a `video:` block to the park in `site/parks.yml`:
+   ```yaml
+   video:
+     raw: clips-raw/GB-BV-005_C__auratus_36_1m.mp4
+     caption: Pink snapper              # common name shown on the card
+     species: Chrysophrys auratus       # optional: overrides the name read from the file
+     start: 0                           # optional: seconds into the clip to start from
+   ```
+3. Process it (one-off setup: `pip install pyyaml imageio-ffmpeg`):
+   ```
+   python site/process_clips.py
+   ```
+   This makes an 8-second, silent, compressed copy (about 0.3–0.5 MB) and a still frame in `images/parks/clips/`.
+   Clips already processed are skipped; `--force` redoes them all.
+4. Commit `images/parks/clips/` and `site/parks.yml`, then push. The site rebuilds automatically.
+
+On the site, clips play while on screen and pause when scrolled away. Clicking a clip pauses or plays it, and people with "reduce motion" turned on see the still frame.
+
 ### Change the workflow infographic
 
 Replace `workflow.png` in the repo root and push. A web-sized copy is made automatically; the original is linked as "Open full-size infographic".

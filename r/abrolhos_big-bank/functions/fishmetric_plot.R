@@ -112,8 +112,8 @@ fishmetric_plot <- function(metric_name,
           values = with(marine_parks_amp, setNames(colour, zone))
         ),
         # Axis labels: 0.1 degrees longitude, 0.04 degrees latitude
-        scale_x_continuous(breaks = scales::breaks_width(0.1)),
-        scale_y_continuous(breaks = scales::breaks_width(0.04)),
+        scale_x_continuous(breaks = c(113.1, 113.2)),
+        scale_y_continuous(breaks = c(-27.16, -27.12, -27.08)),
         coord_sf(
           xlim = c(prediction_limits[1], prediction_limits[2]),
           ylim = c(prediction_limits[3], prediction_limits[4]),
@@ -131,6 +131,10 @@ fishmetric_plot <- function(metric_name,
     )
   }
 
+  # One column per year, prediction row above standard error row. When there is
+  # only one year, prediction and SE are placed side by side and titled instead.
+  single_panel <- length(yrs) == 1
+
   # ---- Prediction panels (top row) ----
   p_pred <- lapply(seq_along(yrs), function(i) {
     ggplot() +
@@ -142,8 +146,8 @@ fishmetric_plot <- function(metric_name,
         limits = pred_limits,
         oob = scales::squish
       ) +
-      ggtitle(yrs[i]) +
-      build_base(i, show_x = FALSE)
+      ggtitle(if (single_panel) "Prediction" else yrs[i]) +
+      build_base(i, show_x = single_panel)
   })
 
   # ---- SE panels (bottom row) ----
@@ -157,7 +161,8 @@ fishmetric_plot <- function(metric_name,
         limits = se_limits,
         oob = scales::squish
       ) +
-      build_base(i, show_x = TRUE)
+      ggtitle(if (single_panel) "Standard Error" else NULL) +
+      build_base(if (single_panel) 2 else i, show_x = TRUE)
   })
 
   # ---- Row labels ----
@@ -174,18 +179,27 @@ fishmetric_plot <- function(metric_name,
       )
   }
 
-  pred_label <- row_label_plot("Prediction")
-  se_label   <- row_label_plot("Standard Error")
+  if (single_panel) {
 
-  # ---- Combine ----
-  pred_row <- pred_label + wrap_plots(p_pred, nrow = 1, guides = "collect") +
-    plot_layout(widths = c(0.06, 1))
+    p_out <- wrap_plots(c(p_pred, p_se), nrow = 1)
 
-  se_row <- se_label + wrap_plots(p_se, nrow = 1, guides = "collect") +
-    plot_layout(widths = c(0.06, 1))
+  } else {
 
-  p_out <- (pred_row / se_row) +
-    plot_layout(heights = c(1, 1), guides = "collect") &
+    pred_label <- row_label_plot("Prediction")
+    se_label   <- row_label_plot("Standard Error")
+
+    pred_row <- pred_label + wrap_plots(p_pred, nrow = 1, guides = "collect") +
+      plot_layout(widths = c(0.06, 1))
+
+    se_row <- se_label + wrap_plots(p_se, nrow = 1, guides = "collect") +
+      plot_layout(widths = c(0.06, 1))
+
+    p_out <- (pred_row / se_row) +
+      plot_layout(heights = c(1, 1))
+  }
+
+  p_out <- p_out +
+    plot_layout(guides = "collect") &
     theme(
       legend.position   = "right",
       legend.title      = element_text(size = 9, margin = margin(b = 4)),
@@ -198,7 +212,7 @@ fishmetric_plot <- function(metric_name,
     )
 
   p_out <- cowplot::plot_grid(p_out, marine_park_legend(wasanc = wasanc),
-                              ncol = 1, rel_heights = c(1, 0.18))
+                              ncol = 1, rel_heights = c(1, 0.3))
 
   return(p_out)
 }

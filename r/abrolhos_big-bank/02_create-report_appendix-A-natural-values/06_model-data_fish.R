@@ -212,19 +212,19 @@ fabund <- bind_rows(tidy_maxn, tidy_b20) %>%
 #Total abundance
 m_abundance <- gam(count ~ s(reef, k = 3, bs = "cr"),
                    data = fabund %>% dplyr::filter(response %in% "total_abundance"),
-                   family = poisson)
+                   family = tw())
 summary(m_abundance)
 
 # Species richness
 m_richness <- gam(count ~ s(geoscience_roughness, k = 3, bs = "cr"),
                   data = fabund %>% dplyr::filter(response %in% "species_richness"),
-                  family = gaussian(link = "identity"))
+                  family = tw())
 summary(m_richness)
 
 # CTI
 m_cti <- gam(count ~ s(geoscience_roughness, k = 3, bs = "cr"),
              data = fabund %>% dplyr::filter(response %in% "cti"),
-             family = gaussian(link = "identity"))
+             family = tw())
 summary(m_cti)
 
 # B20

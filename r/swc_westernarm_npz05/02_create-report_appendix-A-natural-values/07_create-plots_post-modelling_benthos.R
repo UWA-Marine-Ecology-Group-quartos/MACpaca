@@ -150,8 +150,8 @@ ggsave(
     paste(pred.labels, collapse = "-"), ".png"
   ),
   plot = p_cat,
-  height = 9,
-  width = 8,
+  height = 5,
+  width = 10,
   dpi = 300,
   units = "in",
   bg = "white"
@@ -183,8 +183,8 @@ ggsave(
     paste(pred.labels, collapse = "-"), ".png"
   ),
   plot = p_dom,
-  height = 13,
-  width = 7,
+  height = 9,
+  width = 10,
   dpi = 300,
   units = "in",
   bg = "white"
@@ -213,7 +213,7 @@ ggsave(
     "_predicted-reef-and-se_",
     paste(years, collapse = "-"), ".png"
   ),
-  plot = p_reef, height = 9, width = 9, dpi = 300, units = "in", bg = "white"
+  plot = p_reef, height = 8, width = 10, dpi = 300, units = "in", bg = "white"
 )
 
 saveRDS(p_reef,
@@ -533,7 +533,7 @@ if (combine_benthos) {
       paste(years, collapse = "-"), ".png"
     ),
     plot = p_scatterpie_multi,
-    height = 7,
+    height = 5.5,
     width = 10,
     dpi = 300,
     bg = "white"

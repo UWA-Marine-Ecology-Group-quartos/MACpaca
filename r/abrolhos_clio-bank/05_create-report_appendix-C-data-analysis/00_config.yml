@@ -5,4 +5,4 @@ combine_benthos: FALSE      # must match the Appendix A config
 
 # Appendix C output name. Must match the `output-file:` in 04_quarto.qmd,
 # minus the extension.
-report_name:     "Project 4.21-Abrolhos-Clio-Bank-Appendix C-q-Data analysis"
+report_name:     "Abrolhos Marine Park-Clio Bank-Appendix C-Data analysis"

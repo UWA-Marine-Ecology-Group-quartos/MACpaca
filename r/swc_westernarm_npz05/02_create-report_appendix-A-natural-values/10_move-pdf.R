@@ -18,8 +18,8 @@ name <- config$name
 park <- config$park
 
 # Quarto output names - must match the `output-file:` entries in the qmd YAML
-pdf_name  <- "Project 4.21-SWC-western-arm-2-Appendix A2-q-Natural values.pdf"
-html_name <- "Project 4.21-SWC-western-arm-2-Appendix A2-q-Natural values.html"
+pdf_name  <- "Project 4.21-South-west Corner-2-Appendix C-q-Natural values (NPZ05).pdf"
+html_name <- "Project 4.21-South-west Corner-2-Appendix C-q-Natural values (NPZ05).html"
 
 # The appendix folder is wherever this script lives, so the npz build
 # (r/swc_westernarm_npz05/...) is picked up without editing a hard-coded path.
@@ -45,6 +45,14 @@ if (file.exists(file.path(source_dir, pdf_name))) {
 
 } else {
   message("No PDF found to move at: ", file.path(source_dir, pdf_name))
+}
+
+# --- Move the Word doc ---
+docx_name <- sub("\\.pdf$", ".docx", pdf_name)
+if (file.exists(file.path(source_dir, docx_name))) {
+  if (file.exists(file.path(dest_dir, docx_name))) file_delete(file.path(dest_dir, docx_name))
+  file_move(path = file.path(source_dir, docx_name), new_path = file.path(dest_dir, docx_name))
+  message("Moved Word doc to: ", file.path(dest_dir, docx_name))
 }
 
 # --- Move the HTML ---

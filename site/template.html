@@ -65,6 +65,23 @@
       document.querySelectorAll('.network').forEach(function (s) { s.hidden = net !== 'all' && s.dataset.net !== net; });
     });
   });
+  // Highlight clips: play while on screen, pause when scrolled away.
+  // People who prefer reduced motion see the still frame and can click to play.
+  (function () {
+    var clips = document.querySelectorAll('video.clip');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clips.forEach(function (v) {
+      v.closest('figure').addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+    });
+    if (still || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else { e.target.pause(); }
+      });
+    }, { threshold: 0.4 });
+    clips.forEach(function (v) { io.observe(v); });
+  })();
 </script>
 </body>
 </html>

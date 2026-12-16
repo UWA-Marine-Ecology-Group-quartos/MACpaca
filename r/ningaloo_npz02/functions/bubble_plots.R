@@ -69,6 +69,13 @@ bubble_plots <- function(dat,
   }
 
   # ---- helper to build one metric's row (faceted by year) ----
+  # 3 legend sizes only
+  three_breaks <- function(x) {
+    b <- unique(round(pretty(x)))
+    b <- b[b >= x[1] & b <= x[2]]
+    b[unique(round(seq(1, length(b), length.out = 3)))]
+  }
+
   build_panel <- function(metric_response, legend_title) {
 
     plot_dat <- dat %>%
@@ -88,16 +95,17 @@ bubble_plots <- function(dat,
       scale_colour_viridis_c(
         name   = legend_title,
         option = "viridis",
+        breaks = three_breaks,
         guide  = guide_legend()
       ) +
-      scale_size_continuous(breaks = function(x) unique(round(pretty(x))), 
+      scale_size_continuous(breaks = three_breaks, 
         name  = legend_title,
         range = size_range
       ) +
       ggnewscale::new_scale_color() +
       build_parks(show_park_legend = FALSE) +
-      scale_x_continuous(breaks = scales::breaks_width(0.1)) +
-      scale_y_continuous(breaks = scales::breaks_width(0.1)) +
+      scale_x_continuous(breaks = c(113.45, 113.6)) +
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 1)) +
       coord_sf(
         xlim   = c(prediction_limits[1], prediction_limits[2]),
         ylim   = c(prediction_limits[3], prediction_limits[4]),

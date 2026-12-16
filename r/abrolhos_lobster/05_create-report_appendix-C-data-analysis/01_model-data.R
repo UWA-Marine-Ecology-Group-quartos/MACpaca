@@ -35,7 +35,7 @@ dir.create(out_dir,  recursive = TRUE, showWarnings = FALSE)
 dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
 
 status_colours <- c("No-Take" = "#7bbc63",
-                    "Fished"  = "#b9e6fb")
+                    "Fished"  = "#6daff4")
 
 metric_labels <- c(all           = "All lobster",
                    sub_maturity  = paste0("Sub-maturity (<", maturity_mm, " mm CL)"),
@@ -123,11 +123,14 @@ p_pred <- predictions %>%
   dplyr::mutate(response = factor(response, levels = metric_labels),
                 status   = factor(status, levels = names(status_colours))) %>%
   ggplot(aes(x = year, y = mean, fill = status)) +
+  geom_line(aes(group = status, colour = status), alpha = 0.6,
+            position = position_dodge(0.5)) +
   geom_errorbar(aes(ymin = pmax(mean - se, 0), ymax = mean + se),
-                width = 0.3, position = position_dodge(0.5)) +
-  geom_point(shape = 21, size = 3, stroke = 0.2, colour = "black", alpha = 0.8,
+                width = 0.15, position = position_dodge(0.5)) +
+  geom_point(shape = 21, size = 3, stroke = 0.3, colour = "black",
              position = position_dodge(0.5)) +
   scale_fill_manual(values = status_colours, name = "Status") +
+  scale_colour_manual(values = status_colours, guide = "none") +
   coord_cartesian(ylim = c(0, NA)) +
   facet_wrap(~response, ncol = 2, scales = "free_y") +
   labs(x = "Year", y = "Predicted lobster per pot (mean ± SE)") +

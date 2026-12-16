@@ -91,14 +91,38 @@ tidy_metrics <- metadata %>%
 saveRDS(tidy_metrics, paste0("data/", park, "/tidy/", name, "_lobster-metrics.rds"))
 
 # Sampling summary ----
+# Same layout as the Shallow Bank table: number of pots with each data type
+zone_abbrev <- c("No-Take" = "NPZ",
+                 "Fished"  = "SPZ")
+
+format_month_range <- function(start, end) {
+  start_year  <- year(start)
+  end_year    <- year(end)
+  start_month <- as.character(month(start, label = TRUE, abbr = TRUE))
+  end_month   <- as.character(month(end,   label = TRUE, abbr = TRUE))
+
+  dplyr::case_when(
+    start_year == end_year & start_month == end_month ~ paste(start_month, start_year),
+    start_year == end_year ~ paste0(start_month, "-", end_month, " ", start_year),
+    .default = paste0(start_month, " ", start_year, " - ", end_month, " ", end_year)
+  )
+}
+
 sampling_summary <- metadata %>%
-  dplyr::group_by(year, status) %>%
-  dplyr::summarise(pots_deployed = n(),
-                   pots_counted  = sum(successful),
+  dplyr::mutate(measured = sample_url %in% lobsters$sample_url) %>%
+  dplyr::group_by(campaignid) %>%
+  dplyr::summarise(date_start    = min(date),
+                   date_end      = max(date),
+                   areas         = paste(sort(unique(zone_abbrev[status])), collapse = ", "),
+                   n_samples     = n(),
+                   lobster_count  = sum(successful),
+                   lobster_length = sum(measured),
                    .groups = "drop") %>%
-  dplyr::left_join(dplyr::count(lobsters, year, status, name = "lobsters_measured"),
-                   by = c("year", "status")) %>%
-  dplyr::mutate(lobsters_measured = replace_na(lobsters_measured, 0)) %>%
+  dplyr::mutate(dates  = format_month_range(date_start, date_end),
+                method = "Pot") %>%
+  dplyr::arrange(date_start, campaignid) %>%
+  dplyr::select(dates, campaignid, method, areas, n_samples,
+                lobster_count, lobster_length) %>%
   print()
 
 saveRDS(sampling_summary, paste0("data/", park, "/tidy/", name, "_sampling-summary.rds"))

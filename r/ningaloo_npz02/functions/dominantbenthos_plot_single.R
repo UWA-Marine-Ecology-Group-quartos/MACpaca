@@ -78,8 +78,8 @@ dominantbenthos_plot_single <- function(pred_plot, prediction_limits, habitat_lo
 
       values = with(marine_parks_amp, setNames(colour, zone))
     ) +
-    scale_x_continuous(breaks = scales::breaks_width(0.1)) +
-    scale_y_continuous(breaks = scales::breaks_width(0.1)) +
+    scale_x_continuous(breaks = c(113.45, 113.6)) +
+    scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 1)) +
     coord_sf(
       xlim   = c(prediction_limits[1], prediction_limits[2]),
       ylim   = c(prediction_limits[3], prediction_limits[4]),

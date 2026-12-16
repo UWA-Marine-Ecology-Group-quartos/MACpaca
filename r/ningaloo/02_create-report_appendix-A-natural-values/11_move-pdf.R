@@ -18,8 +18,8 @@ park <- config$park
 # TODO Change pdf_name/html_name to your quarto output names - these are still
 # leftover placeholder text from the TEMPLATE this appendix was copied from,
 # and need setting once 10_quarto.qmd's title/output-file are finalised
-pdf_name <- "Project 4.21-Ningaloo-2-Appendix A1-q-Natural values.pdf"
-html_name <- "Project 4.21-Ningaloo-2-Appendix A1-q-Natural values.html"
+pdf_name <- "Ningaloo Marine Park-Appendix A1-Natural values.pdf"
+html_name <- "Ningaloo Marine Park-Appendix A1-Natural values.html"
 html_files_dir <- "10_quarto_files" # supporting folder Quarto generates alongside the HTML
 
 source_dir <- paste0(

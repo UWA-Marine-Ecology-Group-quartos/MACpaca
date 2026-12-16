@@ -7,7 +7,7 @@ filters:
   - figure-numbering.lua
 format:
   pdf:
-    output-file: "Project 4.21-Abrolhos-Clio-Bank-Appendix B-q-Pressures.pdf"
+    output-file: "Abrolhos Marine Park-Clio Bank-Appendix B-Pressures.pdf"
     fig-pos: 'H'
     geometry:
       - top=2cm
@@ -30,7 +30,7 @@ format:
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-Abrolhos-Clio-Bank-Appendix B-q-Pressures.html"
+    output-file: "Abrolhos Marine Park-Clio Bank-Appendix B-Pressures.html"
     fig-dpi: 96
     embed-resources: true
 toc: true

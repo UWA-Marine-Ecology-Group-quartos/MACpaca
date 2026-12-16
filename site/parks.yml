@@ -14,6 +14,15 @@
 #      the caption then reads "Image: Australian Marine Parks")
 #   - list reports that are planned but not rendered yet ("planned:")
 #   - hide a quartos folder from the site ("hidden_folders:")
+#   - show a BRUV highlight clip instead of the photo ("video:", see below and
+#     site/process_clips.py). Sample, species and depth are read from the clip's
+#     file name (e.g. GB-BV-005_C__auratus_36_1m.mp4); set species:/depth:/sample:
+#     to override. Parks without a clip keep their photo.
+#
+#     video:
+#       raw: clips-raw/GB-BV-005_C__auratus_36_1m.mp4   # raw clip (not pushed)
+#       caption: Pink snapper                           # optional common name on the card
+#       start: 0                                        # optional, seconds in
 # -----------------------------------------------------------------------------
 
 repo: UWA-Marine-Ecology-Group-quartos/MACpaca
@@ -41,6 +50,9 @@ parks:
     network: south-west
     folders: [sw-coast]
     code: r/sw-coast
+    video:
+      raw: "clips-raw/South-west Network/IO311_Oplegnathus woodwardi snappy boi.avi"
+      species: Oplegnathus woodwardi
     image:
       file: images/parks/two.rocks.jpg
       caption: Divers
@@ -62,6 +74,9 @@ parks:
     network: south-west
     folders: [geographe]
     code: r/geographe
+    video:
+      raw: "clips-raw/Geographe Marine Park/GB-BV-P10_Pseudocaranx. spp_swarming_bait_bag_17.1m.mp4"
+      species: Pseudocaranx spp.
     image:
       file: images/parks/geographe.jpg
       caption: Seagrass meadows
@@ -74,6 +89,9 @@ parks:
     network: south-west
     folders: [eastern-recherche]
     code: r/eastern-recherche
+    video:
+      raw: "clips-raw/Eastern Recherche Marine Park/SAL-BV-C07_Achoerodes gouldii_66.3m.MP4_0068898.mp4"
+      species: Achoerodus gouldii
     image:
       file: images/parks/eastern.recherche.jpg
       caption: Little penguin
@@ -88,6 +106,11 @@ parks:
     network: south-west
     folders: [swc_easternarm]
     code: r/swc_easternarm
+    video:
+      raw: "clips-raw/South-west Corner Marine Park Eastern Arm/INV-BV-03_Small_school_of_C.gerrardi_60.7.MP4_0038547.mp4"
+      sample: INV-BV-03
+      depth: 60.7 m
+      species: C. gerrardi
     image:
       file: images/parks/south.west.corner.jpg
       caption: White shark
@@ -103,6 +126,8 @@ parks:
       - swc_westernarm
       - {path: swc_westernarm_npz05, suffix: (NPZ only)}
     code: r/swc_westernarm
+    video:
+      raw: "clips-raw/South-west Corner Marine Park Western Arm/SWC-BV-029_G.herbaicum_62.4m.mp4"
     image:
       file: images/parks/south.west.corner.jpg
       caption: White shark
@@ -116,6 +141,8 @@ parks:
     network: south-west
     folders: [abrolhos_clio-bank]
     code: r/abrolhos_clio-bank
+    video:
+      raw: "clips-raw/Abrolhos Marine Park Clio Bank/CB-BV-30_L._miniatus_46.5m.mp4"
     image: &abrolhos_img
       file: images/parks/abrolhos.jpg
       caption: A boat travels over the corals below
@@ -128,6 +155,9 @@ parks:
     network: south-west
     folders: [abrolhos_shallow-bank]
     code: r/abrolhos_shallow-bank
+    video:
+      raw: "clips-raw/Abrolhos Marine Park Shallow Bank/SB-BV-022_1_02_R21_GX020042.MP4_0041042.mp4"
+      sample: SB-BV-022
     image: *abrolhos_img
     syntheses:
       - {label: BRUV, id: 71}
@@ -138,6 +168,9 @@ parks:
     network: south-west
     folders: [abrolhos_big-bank]
     code: r/abrolhos_big-bank
+    video:
+      raw: "clips-raw/Abrolhos Marine Park Big Bank/diagramma pictum 6.22.avi"
+      species: Diagramma pictum
     image: *abrolhos_img
     syntheses:
       - {label: BRUV, id: 71}
@@ -151,6 +184,8 @@ parks:
       - ningaloo
       - {path: ningaloo_npz02, suffix: (NPZ only)}
     code: r/ningaloo
+    video:
+      raw: "clips-raw/Ningaloo Marine Park/PCBP1_many fish.mp4"
     image:
       file: images/parks/ningaloo.jpg
       caption: Guitar shark, Ningaloo Reef
@@ -164,6 +199,8 @@ parks:
     network: north-west
     folders: [dampier]
     code: r/dampier
+    video:
+      raw: "clips-raw/Dampier Marine Park/DM-BV-30_L.malabaricus_31.3m.mp4"
     titles:
       DampierAMP-report: Dampier Marine Park report
     image:

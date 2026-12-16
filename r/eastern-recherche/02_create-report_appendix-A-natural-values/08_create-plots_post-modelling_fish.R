@@ -243,19 +243,14 @@ for (metric_name in names(fish_metric_lookup)) {
 # Control plots by metric, facetted by depth class
 # -------------------------------------------------------------------
 
-control_all <- purrr::map(years, \(yy) {
-  dat_yy <- readRDS(
-    paste0(
-      "output/model-output/", park, "/fish/",
-      name, "_predicted-fish_", yy, ".rds"
-    )
-  )
+# Years are pooled in the models, so the average of all survey years is
+# plotted at 2025
+control_year <- 2025
 
-  if (!inherits(dat_yy, "SpatRaster")) dat_yy <- terra::rast(dat_yy)
-  terra::crs(dat_yy) <- "EPSG:4326"
-
-  controldata_fish(dat = dat_yy, year = yy, amp_abbrv = "ERMP", state_abbrv = NULL) # TODO park abbreviations
-})
+control_all <- list(
+  controldata_fish(dat = terra::mosaic(dat_list[[1]], dat_list[[2]], fun = "mean"),
+                   year = control_year, amp_abbrv = "ERMP", state_abbrv = NULL) # TODO park abbreviations
+)
 
 park_dat.shallow <- purrr::map_dfr(control_all, "shallow") %>%
   dplyr::mutate(depth_class = "Shallow (0 - 30 m)")
@@ -301,7 +296,7 @@ for (metric_code in names(metric_lookup)) {
     survey_years = c(2022, 2025),
     x_start = 2016,
     zoning_year = 2018,
-    metric_label = metric_lookup[[metric_code]]
+    metric_label = paste0("Predicted\n", metric_lookup[[metric_code]])
   )
 
   if (!is.null(p_metric)) {

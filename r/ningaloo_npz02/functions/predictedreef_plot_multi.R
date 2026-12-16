@@ -25,7 +25,7 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
   # ------------------------------------------------------------
   theme_left <- theme(
     axis.title        = element_blank(),
-    axis.text         = element_text(size = 9),
+    axis.text         = element_text(size = 11),
     axis.ticks        = element_line(linewidth = 0.2),
     panel.grid.major  = element_line(linewidth = 0.2, colour = "grey85"),
     panel.grid.minor  = element_blank(),
@@ -107,8 +107,8 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
         override.aes = list(fill = NA, linewidth = 1),
         title.theme  = element_text(size = 9, face = "bold")
       )),
-      scale_x_continuous(breaks = scales::breaks_width(0.1)),
-      scale_y_continuous(breaks = scales::breaks_width(0.1)),
+      scale_x_continuous(breaks = c(113.45, 113.6)),
+      scale_y_continuous(breaks = round(prediction_limits[3] + c(0.2, 0.5, 0.8) * (prediction_limits[4] - prediction_limits[3]), 1)),
       coord_sf(
         xlim   = c(prediction_limits[1], prediction_limits[2]),
         ylim   = c(prediction_limits[3], prediction_limits[4]),
@@ -120,7 +120,7 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
       y_theme,
       x_theme,
       theme(
-        plot.title = element_text(hjust = 0.5, face = "bold", size = 11)
+        plot.title = element_text(hjust = 0.5, face = "bold", size = 13)
       )
     )
   }
@@ -163,7 +163,8 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
         option   = "A",
         na.value = "transparent",
         name     = "SE",
-        limits   = se_limits,
+        limits   = c(0, max(0.1, se_limits[2])),
+        breaks   = c(0, 0.05, 0.1),
         oob      = scales::squish
       ) +
       ggtitle(if (multi_year) NULL else "Standard Error") +
@@ -179,7 +180,7 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
       annotate(
         "text", x = 0.5, y = 0.5,
         label = label, angle = 90,
-        fontface = "bold", size = 3.5
+        fontface = "bold", size = 5
       )
   }
 
@@ -208,15 +209,15 @@ predictedreef_plot_multi <- function(dat_list, prediction_limits, se_limits = NU
   p_out <- p_out +
     plot_layout(guides = "collect") &
     theme(
-      legend.position      = "bottom",
-      legend.direction     = "horizontal",
-      legend.box           = "horizontal",
+      legend.position      = "right",
+      legend.direction     = "vertical",
+      legend.box           = "vertical",
       legend.box.just      = "centre",
       legend.justification = "centre",
       legend.title         = element_text(size = 9, margin = margin(b = 2, r = 3)),
       legend.text          = element_text(size = 8),
-      legend.key.height    = unit(0.3, "cm"),
-      legend.key.width     = unit(0.35, "cm"),
+      legend.key.height    = unit(0.6, "cm"),
+      legend.key.width     = unit(0.4, "cm"),
       legend.spacing.x     = unit(1, "mm"),
       legend.spacing.y     = unit(0.5, "mm"),
       legend.spacing       = unit(0.5, "mm"),

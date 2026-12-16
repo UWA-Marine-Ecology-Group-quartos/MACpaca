@@ -1,13 +1,13 @@
 ---
-title: "Appendix B - South-west Corner (Western arm) Marine Park Climate Pressures Report"
+title: "Appendix D - South-west Corner (Western arm) Marine Park Climate Pressures Report"
 subtitle: "South-west Marine Parks Network"
 abstract-title: ""
-figure-number-prefix: "B."
+figure-number-prefix: "D."
 filters:
   - figure-numbering.lua
 format:
   pdf:
-    output-file: "Project 4.21-swc_westernarm-2-Appendix B-q-Pressures.pdf"
+    output-file: "Project 4.21-South-west Corner-2-Appendix D-q-Pressures.pdf"
     fig-pos: 'H'
     geometry:
       - top=2cm
@@ -23,14 +23,16 @@ format:
         \floatplacement{table}{H}
         \newcounter{metric}
         \counterwithin*{figure}{metric}
-        \renewcommand{\thefigure}{B.\arabic{figure}}
+        \renewcommand{\thefigure}{D.\arabic{figure}}
         \captionsetup{format=plain, indention=0pt}
+  docx:
+    output-file: "Project 4.21-South-west Corner-2-Appendix D-q-Pressures.docx"
   html:
     date: today
     date-format: "D MMMM YYYY"
     published-title: "Updated"
     abstract: "[MACpaca](https://uwa-marine-ecology-group-quartos.github.io/MACpaca/)"
-    output-file: "Project 4.21-swc_westernarm-2-Appendix B-q-Pressures.html"
+    output-file: "Project 4.21-South-west Corner-2-Appendix D-q-Pressures.html"
     fig-dpi: 96
     embed-resources: true
 toc: true
@@ -55,7 +57,7 @@ name <- "swc_westernarm"
 Understanding of Pressures
 ```{r}
 #| out-width: "100%"
-#| fig-cap: "Seasonal sea level anomaly, seasonal sea surface temperature and Degree Heating Weeks at the scale of the SWCMP (Western arm). Solid lines represent mean values for sea level anomaly (SLA), sea surface temperature (SST) and Degree Heating Weeks (DHW). Confidence bounds represent standard errors. SST is from NOAA OISST v2.1 (0.25° monthly, 1982-2026) and DHW from NOAA Coral Reef Watch. Red dashed vertical lines represent maximum DHW values that are plotted spatially in Figure B.4."
+#| fig-cap: "Seasonal sea level anomaly, seasonal sea surface temperature and Degree Heating Weeks at the scale of the SWCMP (Western arm). Solid lines represent mean values for sea level anomaly (SLA), sea surface temperature (SST) and Degree Heating Weeks (DHW). Confidence bounds represent standard errors. SST is from NOAA OISST v2.1 (0.25° monthly, 1982-2026) and DHW from NOAA Coral Reef Watch. Red dashed vertical lines represent maximum DHW values that are plotted spatially in Figure D.4."
 include_graphics(here("plots/swc_westernarm/pressures/swc_westernarm_oceanography_time-series.png"))
 ```
 ```{r}

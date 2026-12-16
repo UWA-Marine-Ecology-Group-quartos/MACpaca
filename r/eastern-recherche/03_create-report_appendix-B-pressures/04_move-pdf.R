@@ -7,8 +7,8 @@ config <- yaml::read_yaml(file.path(script_dir, "00_config.yml"))
 name <- config$name
 park <- config$park
 
-pdf_name <- "Project 4.21-Eastern Recherche-2-Appendix B-q-Pressures.pdf"
-html_name <- "Project 4.21-Eastern Recherche-2-Appendix B-q-Pressures.html"
+pdf_name <- "Eastern Recherche Marine Park-Appendix B-Pressures.pdf"
+html_name <- "Eastern Recherche Marine Park-Appendix B-Pressures.html"
 
 # Make sure Australian marine parks is set to working directory
 dest_dir <- paste0("quartos/", park)
