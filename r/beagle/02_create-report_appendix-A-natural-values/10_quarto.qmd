@@ -412,7 +412,7 @@ grid::grid.raster(img)
 
 {{< pagebreak >}}
 
-### Large Reef Fish Index\*
+### Large Reef Fish Index
 
 ```{=latex}
 \stepcounter{metric}
@@ -423,7 +423,7 @@ grid::grid.raster(img)
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. BMP = Beagle Marine Park (Commonwealth). \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. BMP = Beagle Marine Park (Commonwealth). \\Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
 p_control <- readRDS(here("plots/beagle/fish/BeagleAMP_control-plot_mean-predicted-large-reef-fish-index-biomass-g-per-bruv.rds"))
 p_control
 ```
@@ -431,7 +431,7 @@ p_control
 ```{r}
 #| fig-width: 8
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: top 10 greatest biomass species (pooled across deployments) from stereo-BRUV groundtruthing. **Bold** species are unique within the 10 greatest biomass species by year."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\: top 10 greatest biomass species (pooled across deployments) from stereo-BRUV groundtruthing. **Bold** species are unique within the 10 greatest biomass species by year."
 p_bar <- readRDS(here("plots/beagle/fish/BeagleAMP_top_b20_bar_plot.rds"))
 p_bar
 ```
@@ -439,7 +439,7 @@ p_bar
 {{< pagebreak >}}
 
 :::{.content-hidden when-format="html"}
-### Large Reef Fish Index\* {.unlisted .unnumbered}
+### Large Reef Fish Index {.unlisted .unnumbered}
 :::
 
 ```{r}

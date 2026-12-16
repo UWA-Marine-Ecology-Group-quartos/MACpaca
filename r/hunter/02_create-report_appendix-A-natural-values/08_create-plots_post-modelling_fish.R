@@ -312,7 +312,7 @@ park_dat.control <- dplyr::bind_rows(
 metric_lookup <- c(
   "richness"  = "Mean Predicted\nSpecies richness (per BRUV)",
   "cti"       = "Mean Predicted\nCommunity Thermal Index (\u00B0C)",
-  "b20"       = "Mean Predicted\nLarge reef fish index* (biomass g per BRUV)",
+  "b20"       = "Mean Predicted\nLarge reef fish index (biomass g per BRUV)",
   "abundance" = "Mean Predicted\nTotal abundance (per BRUV)"
 )
 

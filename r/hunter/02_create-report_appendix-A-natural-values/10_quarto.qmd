@@ -406,8 +406,7 @@ grid::grid.raster(img)
 
 {{< pagebreak >}}
 
-### Large Reef Fish Index\*
-
+### Large Reef Fish Index
 ```{=latex}
 \stepcounter{metric}
 ```
@@ -417,7 +416,7 @@ grid::grid.raster(img)
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. HMP = Hunter Marine Park (Commonwealth), PSGLMP = Port Stephens Great Lakes Marine Park (State). \\*Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\: benchmark plots by zone and depth contour from stereo-BRUV groundtruthing. HMP = Hunter Marine Park (Commonwealth), PSGLMP = Port Stephens Great Lakes Marine Park (State). \\Large Reef Fish Index representing the biomass of all fish greater than 20 cm (B20) has been adapted here for stereo-BRUV data by removing sharks and rays."
 p_control <- readRDS(here("plots/hunter/fish/HunterAMP_control-plot_mean-predicted-large-reef-fish-index-biomass-g-per-bruv.rds"))
 p_control
 ```
@@ -425,7 +424,7 @@ p_control
 ```{r}
 #| fig-width: 6
 #| fig-height: 3
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: top 10 greatest biomass species (pooled across deployments) from stereo-BRUV groundtruthing in Hunter Marine Park (Commonwealth)."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\: top 10 greatest biomass species (pooled across deployments) from stereo-BRUV groundtruthing in Hunter Marine Park (Commonwealth)."
 p_bar <- readRDS(here("plots/hunter/fish/HunterAMP_top_b20_bar_plot_mixed.rds"))
 p_bar
 ```
@@ -439,7 +438,7 @@ p_bar
 ```{r}
 #| fig-width: 7
 #| fig-height: 4
-#| fig-cap: "Demersal fish - Large Reef Fish Index\\*: spatial plots of distribution probability and uncertainty from stereo-BRUV groundtruthing. Commonwealth and State marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contours at 30, 70 and 200 m are shown."
+#| fig-cap: "Demersal fish - Large Reef Fish Index\\: spatial plots of distribution probability and uncertainty from stereo-BRUV groundtruthing. Commonwealth and State marine park boundaries are shown. The red line delimits state and commonwealth waters. Bathymetric contours at 30, 70 and 200 m are shown."
 img <- png::readPNG(here(paste0("plots/hunter/fish/HunterAMP_predicted-individual-fish-metric_large-reef-fish-index_", yr_suffix, ".png")))
 grid::grid.raster(img)
 ```
