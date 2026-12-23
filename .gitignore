@@ -49,3 +49,4 @@ _site/
 clips-raw/
 data/kimberley/spatial/oceanography/sst_nc/
 data/kimberley/spatial/oceanography/SST_recent.nc
+.RData*
